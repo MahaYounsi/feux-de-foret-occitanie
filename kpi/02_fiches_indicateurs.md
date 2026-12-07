@@ -136,7 +136,90 @@ Objectif suivi : [01_objectif_maha-younsi.md](01_objectif_maha-younsi.md) (D1, q
 
 ## Hocine Ait Yakoub
 
-<!-- Fiche de Hocine Ait Yakoub -->
+Objectif suivi : [01_objectif_hocine-ait-yakoub.md](01_objectif_hocine-ait-yakoub.md) (D2, question G6). Statut : brouillon, à relire par le groupe.
+
+### Fiche : écart du 31 au groupe de comparaison sur la part des jours de renfort avec feu
+
+| Rubrique | Contenu |
+|---|---|
+| 1. Question et objectif | **Question G6 :** le lien entre le niveau de la Météo des forêts et les départs de feu est-il le même dans le 31, dans les autres départements d'Occitanie et en France ? **Objectif :** d'ici le 30 septembre 2027, faire passer de [a %] à [b %] la part des jours de renfort du 31 qui connaissent au moins un départ de feu, sans être inférieure de plus de [x points] à celle du groupe de comparaison, N et le groupe étant fixés avant le 1er juin 2027, sans hausse de la part des feux partis un jour sans renfort. |
+| 2. Formule : numérateur, dénominateur, unité | **Part d'un territoire T :** numérateur = nombre de jours × département de T, dans la saison de l'indice, dont le niveau J+1 est supérieur ou égal à N et qui ont au moins un départ de feu recensé ; dénominateur = nombre de jours × département de T dont le niveau J+1 est supérieur ou égal à N. **Indicateur :** part du 31 moins part du groupe de comparaison. **Unité :** points de pourcentage. Si le dénominateur du 31 vaut 0 : « non calculable ». |
+| 3. Paramètres | **N**, le niveau de renfort : 2, 3 ou 4 (valeur d'essai : 3). **Le groupe de comparaison :** départements intérieurs d'Occitanie (09, 12, 32, 46, 65, 81, 82, proposé), Occitanie hors 31, ou France métropolitaine hors 31. **L'horizon :** `niveau_j1` ou `niveau_j2`. **La date d'un feu :** jour local de `Date_de_premiere_alerte`. |
+| 4. Périmètre, période, granularité, fréquence | **Périmètre :** le 31 et son groupe de comparaison. **Période :** saisons 2024 et 2025 pour la référence ; saison 2027 pour l'objectif. **Granularité :** un département pour un jour. **Fréquence :** une valeur par saison avec la BDIFF (publication annuelle) ; suivi mensuel possible seulement avec les interventions du SDIS 31 et des départements du groupe. |
+| 5. Source et champs | [BDIFF](../docs/sources/fiche-bdiff.md), couches Géorisques **France entière** 2024 (`FeatureServer/16`) et 2025 (`FeatureServer/13`) : `Departement`, `Date_de_premiere_alerte` (UTC, convertie en heure de Paris). [Archives de la Météo des forêts](../docs/sources/fiche-meteo-des-forets.md) 2024 et 2025 : `date` (émission), `num_dep`, `niveau_j1`. Jointure : code département sur 2 caractères (`1` → `01`) et jour prévu = jour d'émission + 1. |
+| 6. Lignes utilisables | **BDIFF :** 3 906 incendies sur 3 906 ont `Departement` et `Date_de_premiere_alerte` (100 %). 2 611 tombent un jour de la saison de l'indice en métropole ; les 1 295 autres sont hors saison en métropole (1 251) ou outre-mer (44), où l'indice n'existe pas. **Météo des forêts :** 23 040 jours × département sur 23 040 (96 départements × 240 jours), sans doublon. **Dans le 31 :** 4 feux sur 5 en saison (le feu du 3 février 2024 est hors saison). |
+| 7. Proxy et biais | **« Jour de renfort » → jour dont le niveau J+1 est au moins N.** Le renfort réel n'est pas connu (activations à demander) : si le SDIS renforce parfois sous le seuil, la part simulée ne décrit pas son dispositif réel, sens du biais inconnu. **« Jour avec feu » → au moins un incendie recensé dans la BDIFF.** Les petits feux non recensés manquent : la part est **sous-estimée**, et davantage dans les départements qui recensent moins bien. Si cette sous-déclaration diffère entre le 31 et le groupe, l'écart est faussé dans un sens inconnu : à vérifier en comparant BDIFF et EFFIS (décision en attente du journal). |
+| 8. Décision éclairée | **Écart faible** (sous [x points]) : l'indice se comporte dans le 31 comme dans le groupe ; le SDIS peut choisir N à partir des résultats du groupe, plus nombreux. **Écart fort et stable d'une saison à l'autre :** un seuil calé sur le groupe ne convient pas ; le SDIS fixe un seuil propre au 31, sur ses données d'intervention. **Sous le seuil plancher :** on ne lit pas l'écart, on lit la part du groupe seule. |
+| 9. Propriétaire | **Porte l'indicateur :** Hocine Ait Yakoub. **Calcule :** Samy Bouaouni (pipeline). **Relit :** Soukaina Goumih (sources). Répartition proposée, à valider en groupe. |
+
+**Changement de paramètre.**
+
+*Le groupe de comparaison* (N = 3, saisons 2024 et 2025) :
+
+| Groupe | Part du groupe | Écart du 31 (18 %) |
+|---|---|---|
+| Départements intérieurs d'Occitanie | 36 % (10 sur 28) | −18 points |
+| Occitanie hors 31 | 56 % (136 sur 243) | −38 points |
+| France métropolitaine hors 31 | 49 % (349 sur 712) | −31 points |
+
+*Le seuil N* (groupe : départements intérieurs) : avec N = 2, le 31 compte 67 jours de renfort dont 2 avec feu (3 %), le groupe 254 dont 20 (8 %) : l'écart tombe à −5 points.
+
+- **Ce qui change :** la valeur de l'écart, du simple au double selon le groupe, et donc la décision (seuil régional ou propre au 31) ; le nombre de jours de renfort (11 à 67 dans le 31) ; les cibles [b %] et [x points].
+- **Ce qui ne change pas :** les sources, la jointure, la date d'un feu, le grain et le fait que la valeur du 31 repose sur 2 jours avec feu.
+- Le groupe et N doivent donc être fixés **avant** de lire le résultat.
+
+**Référence, bruit et seuil d'alerte (S3).**
+
+- **Référence :** saisons 2024 et 2025 réunies, mêmes jours de saison pour le 31 et le groupe. Ce sont les seules saisons communes aux deux sources (D-011).
+- **Historique retenu et bruit :** d'une saison à l'autre, la part varie de 59 % à 55 % pour l'Occitanie hors 31 (−5 points) et de 49 % à 49 % pour la France hors 31 (+1 point). Pour le 31 et les départements intérieurs, **le bruit n'est pas estimable** : en 2024, le 31 n'a qu'un jour de niveau 3 ou plus et le groupe un seul aussi. Une seule variation (2024 → 2025) ne suffit pas non plus à estimer un bruit : il faudrait plus de saisons (BDIFF plus ancienne et IFM Copernicus en proxy du niveau, D-004).
+- **Seuil d'alerte :** **non estimable** pour l'écart du 31, faute d'historique. Proposition à valider : ne lire l'écart que si le 31 compte au moins [10, à valider] jours de renfort et [10, à valider] feux en saison, et alerter si l'écart dépasse [x points] deux saisons de suite.
+
+**RACER (une phrase par critère) :**
+- **Relevant :** il répond directement à la question de la direction (« comment nous nous situons ») et dit si le 31 peut reprendre un seuil calculé ailleurs.
+- **Accepted :** à confirmer avec la direction, qui doit accepter le groupe de comparaison et la définition d'un jour de renfort (glossaire).
+- **Credible :** oui si N et le groupe sont écrits avant la saison ; mais avec 11 jours et 2 jours avec feu dans le 31, deux lecteurs peuvent conclure différemment, d'où le seuil plancher.
+- **Easy :** deux sources publiques déjà jointes par le groupe ; la BDIFF France entière demande seulement de ne pas filtrer sur l'Occitanie.
+- **Robust :** fragile : on peut changer l'écart en choisissant le groupe après coup, et il varie beaucoup avec peu de jours (voir K4).
+
+**Détournement (K4) :**
+- **Par qui :** celui qui présente la comparaison à la direction (l'équipe d'analyse).
+- **Comment :** il choisit le groupe après avoir vu les résultats, par exemple l'Occitanie entière pour montrer que le 31 « décroche », ou les départements intérieurs pour montrer qu'il « suit ».
+- **Effet :** l'écart passe de −18 à −38 points sans que rien ne change dans le 31, et la décision (seuil propre ou régional) suit le choix du groupe.
+- **Autre risque :** un classement des départements stigmatiserait le 31 ou ses voisins sur quelques feux.
+
+**Garde-fous :**
+- **Règle fixée à l'avance :** le groupe (avec la raison de chaque département), N, l'horizon et la date d'un feu sont versionnés dans le dépôt et inscrits au journal avant le 1er juin 2027.
+- **Contrepoids :** la part des jours **sans** renfort (niveau inférieur à N) qui ont connu un feu, pour le 31 et le groupe. Elle mesure l'autre erreur du seuil : elle se dégrade si on relève N pour améliorer la part des jours de renfort avec feu.
+- **Volume :** le nombre de jours de renfort et de feux du 31 affiché à côté de l'écart.
+- **Seuil plancher :** sous [10, à valider] jours de renfort ou feux dans le 31, l'écart n'est pas lu.
+
+**Risque résiduel :**
+- **Un jour de renfort sans feu n'est pas forcément une erreur :** le dispositif a pu empêcher un départ. L'écart compare la justesse du seuil, pas l'efficacité du renfort.
+- **Les départements du groupe ne recensent peut-être pas leurs feux comme le 31.** Aucun garde-fou ne le voit tant que la BDIFF n'est pas comparée à une autre source département par département.
+
+**Second indicateur (garde-fou) : part des jours sans renfort avec au moins un départ de feu.**
+- **Formule :** jours × département de niveau J+1 inférieur à N avec au moins un feu, divisés par les jours × département de niveau inférieur à N, pour le 31 et pour le groupe. Sources et champs identiques.
+- **Valeur de référence (N = 3, 2024-2025) :** 31 : 2 sur 229 (0,9 %) ; départements intérieurs : 26 sur 1 652 (1,6 %) ; départements méditerranéens (11, 30, 34, 48, 66) : 202 sur 985 (20,5 %) ; Occitanie hors 31 : 228 sur 2 637 (8,6 %).
+- **Lecture :** il ne mesure pas la même chose que l'indicateur (les jours sans renfort, pas les jours de renfort). Il montre aussi que l'Occitanie mélange deux comportements : c'est la raison du groupe « départements intérieurs ».
+
+**Pre-mortem.** Dans un an, l'indicateur a échoué : le SDIS a pris une mauvaise décision à cause de lui.
+
+| Rang | Raison d'échec | Probabilité | Gravité | Garde-fou |
+|---|---|---|---|---|
+| 1 | Trop peu de jours de renfort et de feux dans le 31 : l'écart vaut presque n'importe quoi, et le SDIS adopte ou rejette le seuil du groupe sur du bruit. | élevée (11 jours, 2 avec feu en 2 saisons) | élevée | Seuil plancher, volume affiché, lecture de la part du groupe seule, demande des interventions du SDIS 31 |
+| 2 | Le groupe est choisi ou modifié après coup, et la conclusion suit le groupe plutôt que les données. | moyenne | élevée | Groupe versionné et inscrit au journal avant la saison, avec la raison de chaque département |
+| 3 | Les départements ne recensent pas leurs feux de la même façon : l'écart vient de la saisie, pas de l'indice. | moyenne | moyenne | (pas exigé) Comparer BDIFF et EFFIS par département avant de lire l'écart |
+
+**Rôle de chaque indicateur :**
+
+| Indicateur | Rôle | Raison |
+|---|---|---|
+| Écart du 31 au groupe sur la part des jours de renfort avec feu | KPI principal | Répond à G6 et à D2 : le 31 peut-il reprendre un seuil calé sur d'autres départements ? |
+| Part des jours de renfort avec feu, par territoire | KPI secondaire | Prépare le principal : c'est la valeur de chaque territoire avant l'écart. |
+| Part des jours sans renfort avec feu | Garde-fou | Contrepoids : se dégrade si N est relevé pour améliorer le principal. |
+| Nombre de jours de renfort et de feux du 31 | Garde-fou | Volume et seuil plancher. |
+| Part des feux hors saison de l'indice, par territoire | Contexte | 1 feu sur 5 dans le 31 ; on le note, on ne le pilote pas. |
+| Classement des 13 départements d'Occitanie | Écarté | Si un rang double, aucune décision du SDIS 31 ne change ; il risque de stigmatiser des territoires sur quelques feux. |
 
 ## Samy Bouaouni
 
