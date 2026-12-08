@@ -372,14 +372,37 @@ Objectif suivi dans [01_objectif_soukaina-goumih.md](01_objectif_soukaina-goumih
 
 ## Jeu d'indicateurs v0 (groupe)
 
+Proposé par Maha Younsi à partir des quatre fiches, à valider en réunion. Les objectifs O1 à O4 sont ceux de la [section 5 du diagnostic](01_diagnostic_objectifs.md#5-objectifs-retenus-3-à-5).
+
 | Indicateur | Rôle | Objectif suivi | Garde-fou associé | Raison (si écarté) |
 |---|---|---|---|---|
-| | KPI principal | | | |
-| | KPI secondaire | | | |
-| | Garde-fou | | | |
-| | Contexte | | | |
-| | Écarté | | | |
+| Part des départs de feu dans les secteurs prioritaires (fiche Maha) | KPI principal | O1 | Surface médiane parcourue hors secteurs ; nombre de communes prioritaires et de feux affiché | |
+| Part des départs de feu partis un jour de niveau inférieur au seuil N (fiche Soukaina) | KPI principal | O2 | Part des jours de renfort sans départ recensé ; nombre de jours déclenchés comparé au budget (KPI principal de O4) | |
+| Écart du 31 au groupe de comparaison sur la part des jours de renfort avec feu (fiche Hocine) | KPI principal | O3 | Part des jours sans renfort avec feu, pour le 31 et le groupe | |
+| Nombre de jours déclenchés par saison, comparé au budget (fiche Samy) | KPI principal | O4 | Part des départs de feu partis un jour sous N (KPI principal de O2) | |
+| Taux de répétition : part des communes touchées une saison qui le sont à nouveau la suivante (fiche Maha) | KPI secondaire | O1 | | |
+| Part des jours de renfort avec feu, par territoire (fiche Hocine) | KPI secondaire | O3 | | |
+| Surface médiane parcourue par les feux hors secteurs prioritaires (fiche Maha) | Garde-fou | O1 | | |
+| Part des jours de renfort sans départ recensé (fiches Soukaina et Samy) | Garde-fou | O2 | | |
+| Part des jours sans renfort avec au moins un feu (fiche Hocine) | Garde-fou | O3 | | |
+| Nombre de départs de feu et de jours de renfort du 31 dans la saison (toutes les fiches) | Garde-fou | O1 à O4 | | |
+| Nombre de jours de niveau 3 ou plus dans le 31 | Contexte | | | |
+| Part des départs de feu hors saison de la Météo des forêts (37 % en Occitanie, 1 sur 5 dans le 31) | Contexte | | | |
+| Mois de la saison (en 2025, 9 des 10 jours de niveau 3 ou plus du 31 sont en août, fiche Samy) | Contexte | | | |
+| Surface parcourue à l'arrivée des secours | Écarté | | | Champ `SurfaceFeuArriveeSecour` vide sur les 885 lignes : infaisable. |
+| Nombre total de feux en Occitanie | Écarté | | | Si la valeur double, aucune décision du SDIS 31 ne change : métrique de vanité. |
+| Classement des communes du 31 ou des 13 départements d'Occitanie | Écarté | | | Ne change aucune décision et stigmatiserait des territoires sur quelques feux. |
+| Corrélation entre feux et température ; température maximale seule | Écarté | | | L'indice contient déjà la température : si la valeur double, personne ne fait rien de différent. |
+| Niveau moyen de l'indice par saison | Écarté | | | La décision porte sur un seuil ; une moyenne cache les jours de pointe. |
+
+**Règles du jeu**
+
+- **Un KPI principal par objectif**, et chacun a au moins un garde-fou qui ne mesure pas la même chose.
+- **Garde-fous croisés entre O2 et O4 :** le KPI principal de chacun est le contrepoids de l'autre. Baisser N améliore O2 et dégrade O4 ; le monter fait l'inverse. Les deux sont toujours affichés ensemble.
+- **Un seul calcul, deux usages :** la part des jours de renfort sans départ recensé (garde-fou de O2) vaut 100 % moins la part des jours de renfort avec feu (secondaire de O3).
+- **Seuil plancher commun :** sous [10, à valider] départs de feu ou jours de renfort dans la saison, aucune valeur du 31 n'est lue ; on lit l'Occitanie ou le groupe de comparaison (D-004).
+- **Règles communes fixées à l'avance :** J+1, date locale de première alerte, un département × un jour, seuil d'essai N = 3 (section 4 du diagnostic, à inscrire au journal).
 
 Test pour écarter un indicateur : si sa valeur double, qui fait quoi différemment ? Si personne, il est écarté.
 
-Taille du jeu : [nombre : à fixer] indicateurs.
+Taille du jeu : 13 indicateurs suivis (4 KPI principaux, 2 secondaires, 4 garde-fous, 3 de contexte), soit 12 calculs distincts. À valider en réunion.
