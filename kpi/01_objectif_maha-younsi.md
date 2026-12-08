@@ -38,32 +38,24 @@ Si les départs de feu se répètent dans les mêmes communes, le SDIS peut dés
 
 ## Situation de référence
 
-**[a %] pour le 31 : à mesurer.** La BDIFF ne compte que 5 départs de feu dans le 31 en 2024-2025 :
+**[a %] pour le 31, mesuré (S3) : 0 %.** Règle : un secteur prioritaire est une commune touchée l'année précédente ; on compte les feux du 1er mars au 30 septembre. Calcul sur la BDIFF 2022-2025 ([résultats](calculs/resultats_s3.md), script `kpi/calculs/s3_mesures.py`).
 
-| Année | Commune | Date d'alerte |
-|---|---|---|
-| 2024 | Signac | 3 février 2024 |
-| 2025 | Aspet | 13 juin 2025 |
-| 2025 | Lodes | 5 août 2025 |
-| 2025 | Melles | 13 août 2025 |
-| 2025 | Melles | 24 août 2025 |
+| Année | Feux du 31 (1er mars - 30 sept.) | dont dans une commune touchée l'année précédente | Part |
+|---|---|---|---|
+| 2023 | 3 | 0 (17 communes touchées en 2022) | 0 % |
+| 2024 | 0 | — | non calculable |
+| 2025 | 4 | 0 (1 commune touchée en 2024) | 0 % |
 
-Aucun feu de 2025 n'est parti dans la commune touchée en 2024, soit 0 sur 4. C'est trop peu de feux pour servir de référence.
+- **Sur 2022-2025, aucune commune du 31 touchée une année ne l'a été l'année suivante** (0 sur 17, 0 sur 5, 0 sur 1). Les 18 feux de 2022 sont répartis dans 17 communes, du nord de Toulouse au Comminges.
+- **Le 31 se comporte comme les départements intérieurs d'Occitanie**, où la part est de 19 %, 12 % puis 0 % (2023 à 2025), et le taux de répétition de 6 %, 2 % puis 0 %. L'ancien repère « 43 % en Occitanie » décrit surtout les départements méditerranéens (48 %, 47 %, 49 %) : ce n'est pas la référence du 31.
+- **L'écart visé dépasse-t-il le bruit ?** Non mesurable dans le 31 : le bruit n'est pas estimable (0 à 4 feux par saison) et un seul feu fait varier la part de 25 points. En Occitanie, la plus forte variation d'une année sur l'autre est de 3 points : un écart visé inférieur ne serait pas distinguable.
 
-Pour mesurer [a %], il faut :
+**Ce que ce résultat change.** Avec la commune comme maille, une liste fixe de secteurs ne capterait presque aucun feu du 31. Deux suites possibles, à discuter en groupe et avec la direction :
 
-- les **données d'intervention du SDIS 31** (feux de végétation par commune), à demander (D-002) ;
-- ou la **BDIFF 2026**, quand elle sera publiée.
+- **élargir la maille** : secteurs du SDIS 31, massifs ou bassins de risque (à demander, D-002), puis remesurer [a %] ;
+- **ou privilégier des moyens mobiles**, déclenchés selon le niveau de la Météo des forêts (objectifs O2 à O4).
 
-Les **secteurs utilisés par le SDIS 31** sont aussi à demander : un secteur prioritaire peut regrouper plusieurs communes. [x %] et [b %] sont à fixer avec la direction.
-
-**Valeur indicative, à l'échelle de l'Occitanie :**
-
-- règle simple : un secteur prioritaire est une commune touchée la saison précédente ;
-- **43 % des départs de feu de 2025** (202 sur 472) sont partis dans l'une des 284 communes touchées en 2024 ;
-- calcul sur toute l'année 2025, BDIFF, couches Géorisques.
-
-Ce chiffre montre qu'une partie des feux se répète au même endroit. Ce n'est pas la référence du 31.
+[x %] et [b %] restent à fixer avec la direction, une fois la maille choisie. Les **données d'intervention du SDIS 31** permettraient de lire l'indicateur sur un effectif suffisant.
 
 ## Test de cohérence
 
