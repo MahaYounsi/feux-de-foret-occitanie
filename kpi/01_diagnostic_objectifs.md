@@ -85,7 +85,7 @@ Proposée par Maha Younsi à partir des binômes A et B, à valider en réunion.
 
 ## 3. Limites
 
-- **Le 31 ne suffit pas pour trancher.** Il compte 5 départs de feu dans la BDIFF en 2024-2025, dont 4 en saison. L'hypothèse n'est testée qu'à l'échelle de l'Occitanie (D-004). Les objectifs du 31 auront une situation de référence « à mesurer », sauf si le SDIS 31 fournit ses données d'intervention.
+- **Le 31 ne suffit pas pour trancher.** Il compte 5 départs de feu dans la BDIFF en 2024-2025, dont 4 en saison. L'hypothèse n'est testée qu'à l'échelle de l'Occitanie (D-004), puis, depuis D-019, sur le groupe des départements intérieurs (09, 12, 32, 46, 81, 82). Les objectifs du 31 auront une situation de référence « à mesurer », sauf si le SDIS 31 fournit ses données d'intervention.
 - **Le seuil actuel est inconnu.** Nous avons testé N = 2, 3 et 4, sans savoir lequel est en vigueur (D-006).
 - **Un jour d'alerte sans feu n'est pas forcément une erreur.** Les patrouilles et le guet ont pu empêcher des départs : la part d'alertes sans feu surestime alors les erreurs de l'indice.
 - **Un jour sans feu dans la BDIFF n'est pas forcément un vrai zéro.** Certaines lignes n'ont pas pu être intégrées dans les couches Esri (fiche BDIFF), et les petits feux éteints vite peuvent manquer.

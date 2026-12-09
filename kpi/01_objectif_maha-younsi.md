@@ -2,6 +2,8 @@
 
 Projet feux-de-foret-occitanie · Auteur : Maha Younsi · Statut : brouillon, à présenter au groupe
 
+> **Non retenu (D-019, 9 décembre 2026).** Le groupe suit un seul objectif, celui de Soukaina Goumih (O2). O1 est écarté faute de maille exploitable (D-018) et de feux en nombre suffisant dans le 31. Ce fichier est gardé comme historique.
+
 ## Question de départ
 
 **G1** (matrice du groupe, issue de ma Q1) : dans quelles communes ou quels secteurs de la Haute-Garonne les départs de feu se concentrent-ils, et se répètent-ils d'une saison à l'autre ?
@@ -53,7 +55,7 @@ Si les départs de feu se répètent dans les mêmes communes, le SDIS peut dés
 **Ce que ce résultat change.** Avec la commune comme maille, une liste fixe de secteurs ne capterait presque aucun feu du 31. Deux suites possibles, à discuter en groupe et avec la direction :
 
 - **élargir la maille** : secteurs du SDIS 31, massifs ou bassins de risque (à demander, D-002), puis remesurer [a %] ;
-- **ou privilégier des moyens mobiles**, déclenchés selon le niveau de la Météo des forêts (objectifs O2 à O4).
+- **ou privilégier des moyens mobiles**, déclenchés selon le niveau de la Météo des forêts (objectifs O2 à O4). C'est cette seconde voie que le groupe a retenue (D-019).
 
 [x %] et [b %] restent à fixer avec la direction, une fois la maille choisie. Les **données d'intervention du SDIS 31** permettraient de lire l'indicateur sur un effectif suffisant.
 
@@ -64,4 +66,4 @@ Comment atteindre l'objectif sans faire avancer la stratégie (« lutter au mieu
 1. **Déclarer presque tout le département prioritaire.** La part atteint 100 % sans que les moyens soient concentrés. Parade : le plafond de [x %] des communes, inscrit dans l'objectif.
 2. **Délaisser le reste du territoire.** Les feux partis hors des secteurs prioritaires sont atteints plus tard et brûlent davantage, mais la part ne le voit pas. Parade : la condition sur la surface médiane parcourue hors secteurs.
 3. **Bien viser, sans mieux lutter.** Les feux partent bien dans les secteurs prioritaires, mais la présence des moyens n'y change rien. L'objectif mesure la justesse du ciblage, pas l'efficacité de la lutte. C'est le risque résiduel de la fiche d'indicateur (S2).
-4. **Profiter d'une saison calme.** Avec 3 ou 4 feux dans la saison, la part peut passer de 0 % à 100 % par hasard. Il faudra fixer un nombre minimal de feux sous lequel l'objectif n'est pas évalué, ou juger à l'échelle de l'Occitanie (D-004).
+4. **Profiter d'une saison calme.** Avec 3 ou 4 feux dans la saison, la part peut passer de 0 % à 100 % par hasard. Il faudra fixer un nombre minimal de feux sous lequel l'objectif n'est pas évalué, ou juger sur un groupe de comparaison (D-004, remplacée sur ce point par D-019 : départements intérieurs).
