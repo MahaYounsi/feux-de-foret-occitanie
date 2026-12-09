@@ -2,7 +2,7 @@
 
 Projet feux-de-foret-occitanie · Commande : direction du SDIS 31, saison feux 2027 ([commande](../docs/commande.md))
 
-Rédaction de la version de groupe : Maha Younsi · Statut : diagnostic du binôme A rédigé, binôme B et version de groupe à remplir
+Rédaction de la version de groupe : Maha Younsi · Statut : binômes A et B rédigés ; version de groupe et objectifs retenus proposés, à valider en réunion
 
 ## 1. Diagnostic (exercice 1)
 
@@ -22,21 +22,43 @@ Rédaction de la version de groupe : Maha Younsi · Statut : diagnostic du binô
 
 ### Binôme B : Hocine Ait Yakoub et Samy Bouaouni
 
+Angle du binôme B : la place du 31 par rapport au reste du territoire, que la commande demande explicitement.
+
 | Niveau | Contenu | Statut (établi / supposé) | Preuve (citation ou résultat) |
 |---|---|---|---|
-| Stratégie | | | |
-| Enjeu | | | |
-| Objectif | | | |
-| Action | | | |
+| Stratégie | Préparer la saison 2027 sur des éléments vérifiés, en situant le 31 par rapport aux autres départements de la région et au reste du pays. | établi | « Je veux savoir comment l'indice se comporte dans notre département et dans les autres départements de la région, et comment nous nous situons par rapport au reste du territoire national. » ; « J'ai besoin de savoir sur quoi m'appuyer. » |
+| Enjeu (contrainte) | Le budget impose de choisir les jours de renfort : un seuil trop bas coûte trop cher. | établi | « notre budget ne nous permet pas de renforcer le dispositif sur tout le département pendant tout l'été » |
+| Enjeu (blocage) | L'indice ne se comporte pas partout de la même façon en Occitanie : un seuil calé sur la moyenne régionale peut ne pas convenir au 31. | établi en Occitanie, supposé pour le 31 | Résultat (BDIFF 2024-2025 × Météo des forêts, règles de la section 4) : les jours de niveau 1 ou 2 ont connu au moins un départ de feu dans **20,5 %** des cas dans les départements méditerranéens (11, 30, 34, 48, 66) contre **1,6 %** dans les départements intérieurs (09, 12, 32, 46, 65, 81, 82). Les départements méditerranéens portent 514 des 557 feux en saison : la moyenne régionale décrit surtout eux. Le 31 (0,9 %) ressemble aux départements intérieurs, mais sur 4 feux seulement. |
+| Objectif | Retenir pour le 31 un seuil adapté à la façon dont l'indice s'y comporte, comparé à des départements qui lui ressemblent, sans dépasser le budget. | supposé | La commande ne fixe ni cible ni échéance chiffrée. L'objectif est déduit de la stratégie, de la contrainte et du blocage. |
+| Action | Fixer le niveau qui déclenche le dispositif renforcé dans le 31 (D2), en choisissant à l'avance la référence de comparaison : région entière, départements comparables ou France. | établi | « à partir de quel niveau de la Météo des forêts devons-nous déclencher le dispositif renforcé (patrouilles, guet, etc.) ? » |
+
+**Hypothèse stratégique (binôme B).**
+
+- **Niveau supposé visé :** l'enjeu « un seuil calé sur la moyenne régionale peut ne pas convenir au 31 ».
+- **Pièce qui la fonde :** la demande de la direction de comparer son département à la région et au pays, et l'écart observé entre départements méditerranéens et intérieurs.
+- **Hypothèse :** dans le 31, l'indice sépare les jours avec feu des jours sans feu comme dans les départements intérieurs d'Occitanie, et non comme dans la moyenne régionale.
+- **Confirmée si :** sur les mêmes règles, le 31 est plus proche des départements intérieurs que de la moyenne régionale pour la part des jours de niveau 3 ou plus avec feu et pour la part des jours de niveau 1 ou 2 avec feu.
+- **Infirmée si :** le 31 est plus proche de la moyenne régionale, ou si les départements intérieurs et méditerranéens ne diffèrent pas.
+- **Verdict :**
+  - **deux comportements distincts en Occitanie : confirmé** (20,5 % contre 1,6 % de jours de niveau 1 ou 2 avec feu, sur 985 et 1 652 jours × département) ;
+  - **position du 31 : les données ne permettent pas de trancher.** Le 31 a 11 jours de niveau 3 ou plus et 4 feux en saison sur 2024-2025. Ses valeurs vont dans le sens des départements intérieurs, mais un seul feu de plus ou de moins les change fortement. C'est une limite (section 3), qui renvoie à D-004 et à la demande des interventions du SDIS 31.
 
 ### Version du groupe (après mise en commun)
 
+Proposée par Maha Younsi à partir des binômes A et B, à valider en réunion. Le binôme A apporte le seuil qui se trompe dans les deux sens ; le binôme B apporte la comparaison du 31 avec la région et le pays.
+
 | Niveau | Contenu | Statut (établi / supposé) | Preuve (citation ou résultat) |
 |---|---|---|---|
-| Stratégie | | | |
-| Enjeu | | | |
-| Objectif | | | |
-| Action | | | |
+| Stratégie | Lutter au mieux contre les départs de feu au printemps et à l'été 2027, sur des éléments vérifiés, en situant le 31 par rapport aux autres départements de la région et au reste du pays. | établi | « pour lutter au mieux contre les départs de feu » ; « J'ai besoin de savoir sur quoi m'appuyer » ; « comment l'indice se comporte dans notre département et dans les autres départements de la région, et comment nous nous situons par rapport au reste du territoire national » |
+| Enjeu (contrainte) | Le budget ne permet pas de renforcer partout et tout l'été : il faut choisir des jours et des secteurs. | établi | « notre budget ne nous permet pas de renforcer le dispositif sur tout le département pendant tout l'été » |
+| Enjeu (opposition) | Les chefs de centre sont en désaccord sur le seuil actuel : trop d'alertes sans feu pour les uns, des feux sans alerte pour les autres. | établi | Les deux témoignages cités dans la commande |
+| Enjeu (blocage 1) | Le seuil se trompe dans les deux sens : des jours d'alerte sans feu **et** des feux les jours sans alerte, quel que soit le niveau retenu. | établi en Occitanie, supposé pour le 31 | Binôme A : à N = 3, 116 jours × département d'alerte sur 254 sans feu (46 %) et 315 feux en saison sur 557 partis sous le seuil (57 %), BDIFF × Météo des forêts 2024-2025. Dans le 31, 4 feux en saison : on ne peut pas trancher. |
+| Enjeu (blocage 2) | L'indice ne se comporte pas de la même façon dans toute l'Occitanie : un seuil calé sur la moyenne régionale peut ne pas convenir au 31. | établi en Occitanie, supposé pour le 31 | Binôme B : jours de niveau 1 ou 2 avec au moins un feu, 20,5 % dans les départements méditerranéens contre 1,6 % dans les départements intérieurs. Le 31 (0,9 %) ressemble aux départements intérieurs, mais sur 4 feux. |
+| Enjeu (volume) | La saison 2027 sera au moins aussi chargée que 2026. | supposé | Attente de la direction ; feux 2026 pas encore dans la BDIFF ; 35 jours de niveau 3 ou plus annoncés dans le 31 en 2026, contre 1 en 2024 et 10 en 2025. |
+| Objectif | Concentrer le dispositif renforcé sur les jours et les secteurs où le risque de départ de feu est réel dans le 31, avec un seuil adapté à la façon dont l'indice s'y comporte, sans dépasser le budget. | supposé | La commande ne fixe ni cible ni échéance chiffrée ; l'objectif est déduit de la stratégie, de la contrainte et des deux blocages. |
+| Action | Fixer le niveau qui déclenche le dispositif renforcé (D2), en choisissant à l'avance la référence de comparaison, et répartir les moyens humains et financiers entre les secteurs (D1). | établi | « à partir de quel niveau de la Météo des forêts devons-nous déclencher le dispositif renforcé » ; « où faut-il concentrer nos moyens, humains comme financiers » |
+
+**Deux hypothèses, deux verdicts.** Celle du binôme A (le seuil se trompe dans les deux sens) et celle du binôme B (le 31 se comporte comme les départements intérieurs) sont confirmées à l'échelle de l'Occitanie. Pour le 31 seul, les données ne permettent de trancher ni l'une ni l'autre (section 3).
 
 ## 2. Hypothèse stratégique (binôme A)
 
@@ -85,14 +107,23 @@ Règles provisoires, utilisées pour le calcul ci-dessus, à valider en groupe e
 
 ## 5. Objectifs retenus (3 à 5)
 
+Proposition de Maha Younsi, à valider en réunion. Les quatre objectifs individuels sont tous retenus : un pour D1, trois pour D2.
+
 | # | Objectif SMART | Décision éclairée (D1 / D2) | Issu de | Situation de référence |
 |---|---|---|---|---|
-| O1 | | | | |
-| O2 | | | | |
-| O3 | | | | |
+| O1 | D'ici le 30 septembre 2027, faire passer de [a %] à [b %] la part des départs de feu du 31 survenus entre le 1er mars et le 30 septembre 2027 dans des secteurs prioritaires, désignés avant le 1er mars 2027 et limités à [x %] des communes du département, sans hausse de la surface médiane parcourue par les feux partis hors de ces secteurs. | D1 | [Maha Younsi](01_objectif_maha-younsi.md) | 31 : 0 %, mesuré en S3 (0 feu sur 4 en 2025 et 0 sur 3 en 2023 dans une commune touchée l'année précédente) ; sous le seuil plancher. Départements intérieurs : 19 %, 12 %, 0 % (2023 à 2025). |
+| O2 | D'ici le 30 septembre 2027, réduire d'au moins [x points] la part des départs de feu du 31 partis un jour de niveau J+1 inférieur au seuil de renfort, par rapport au seuil 3 sur les mêmes jours et les mêmes feux. Conditions : le nombre de jours de renfort ne dépasse pas [budget, à demander] et la part des jours de renfort sans départ recensé ne dépasse pas celle du seuil 3. | D2 | [Soukaina Goumih](01_objectif_soukaina-goumih.md) | 31 : à mesurer (2 feux sur 4 en saison sous le seuil 3). Repère Occitanie, N = 3 : 57 % (315 sur 557). Jours de niveau 3 ou plus dans le 31 : 1 / 10 / 35 en 2024 / 2025 / 2026. |
+| O3 | D'ici le 30 septembre 2027, faire passer de [a %] à [b %] la part des jours de renfort du 31 (niveau J+1 au moins égal à N) qui connaissent au moins un départ de feu, sans être inférieure de plus de [x points] à celle du groupe de départements comparables. N et le groupe sont fixés avant le 1er juin 2027. Condition : la part des départs de feu partis un jour sans renfort n'augmente pas. | D2 | [Hocine Ait Yakoub](01_objectif_hocine-ait-yakoub.md) | 31 : non lisible (2 jours avec feu sur 11, soit 18 %). Départements intérieurs d'Occitanie : 36 % (10 sur 28), N = 3, 2024-2025. |
+| O4 | D'ici le 30 septembre 2027, ramener de [a] à au plus [budget] le nombre de jours de la saison où le niveau J+1 du 31 est supérieur ou égal à N, N étant fixé avant le début de la saison. Condition : la part des départs de feu du 31 partis un jour de niveau inférieur à N ne dépasse pas [x %]. | D2 | [Samy Bouaouni](01_objectif_samy-bouaouni.md) | 31, N = 3 : 1 / 10 / 35 jours en 2024 / 2025 / 2026, soit [a] = 35 jours (saison 2026). [budget] : à demander à la direction (D-006). Repère Occitanie 2026 : 40 jours par département en moyenne. |
+
+**Les trois objectifs D2 se tiennent entre eux.** Pour réduire les feux partis sous le seuil (O2), on baisse N ; pour augmenter la part des jours de renfort avec feu (O3) ou tenir le budget (O4), on le monte. C'est voulu : chacun sert de contrepoids aux autres. O2 et O4 sont les deux faces du même arbitrage, la couverture des feux contre le coût en jours, et chacun prend l'indicateur principal de l'autre comme condition. Le seuil recommandé devra tenir les trois à la fois.
 
 ### Objectifs fusionnés ou écartés
 
 | Objectif individuel | Devenu | Raison |
 |---|---|---|
-| | | |
+| Maha Younsi : secteurs prioritaires (G1, D1) | O1, sans changement | Seul objectif sur D1. |
+| Soukaina Goumih : feux sous le seuil de renfort (G4, D2) | O2, sans changement | Sa formulation compare le seuil proposé au seuil 3 sur les mêmes jours et les mêmes feux, et contient déjà les deux conditions (budget, jours sans feu). |
+| Samy Bouaouni : jours déclenchés comparés au budget (G3, D2) | O4, sans changement | Recentré le 8 décembre 2026. Sa première version suivait le même indicateur que Soukaina (part des feux partis un jour de niveau inférieur à N) : ce doublon est retiré, l'indicateur reste porté par O2 et sert de condition à O4. |
+| Hocine Ait Yakoub : écart du 31 au groupe de comparaison (G6, D2) | O3, sans changement | Seul objectif qui répond à la demande de comparaison (« comment nous nous situons ») ; il porte aussi les fausses alertes, puisque la part des jours de renfort avec feu est le complément de la part sans feu. |
+| Aucun | Écarté | Aucun objectif individuel n'est écarté. |

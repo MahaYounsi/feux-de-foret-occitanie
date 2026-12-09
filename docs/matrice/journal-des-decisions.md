@@ -143,14 +143,90 @@ Statuts : **proposée** (en attente de validation par le groupe) · **validée**
 - **Auteurs :** Maha Younsi, Hocine Ait Yakoub, Soukaina Goumih
 - **Statut :** proposée
 
+## D-013 — Règles de calcul communes à tous les indicateurs
+
+- **Question :** comment rattacher un feu à un jour et un niveau de danger, de la même façon pour tout le groupe ?
+- **Manque :** deux décisions en attente (prévision J+1 ou J+2, « danger élevé » = niveau 3 seul ou 3 et 4) et aucune règle écrite pour la date d'un feu.
+- **Décision :**
+  - **prévision :** le niveau du jour D est le `niveau_j1` de l'émission du jour D-1 ;
+  - **seuil d'essai :** N = 3 (niveaux 3 et 4), avec N = 2 et N = 4 calculés pour comparaison ;
+  - **date d'un feu :** jour local (heure de Paris) de `Date_de_premiere_alerte`, convertie depuis l'UTC ;
+  - **unité de comptage :** un département × un jour ;
+  - **feux hors saison de la Météo des forêts :** comptés à part (D-005).
+- **Raison :** règles utilisées pour tous les calculs du diagnostic et des fiches (section 4 de [01_diagnostic_objectifs.md](../../kpi/01_diagnostic_objectifs.md)) ; elles doivent être fixées avant de lire les résultats.
+- **Ce qu'elle coûte :** J+1 est connu la veille seulement : si le SDIS a besoin de deux jours pour se préparer, il faudra refaire les calculs en J+2 (en 2026 dans le 31, au seuil 3 : 35 jours en J+1 contre 23 en J+2, fiche de Samy). L'heure d'alerte arrive après le départ réel.
+- **Date :** 2026-12-08
+- **Auteurs :** Maha Younsi, à partir des fiches de Hocine Ait Yakoub, Samy Bouaouni et Soukaina Goumih
+- **Statut :** proposée
+
+## D-014 — Objectifs retenus et jeu d'indicateurs v0
+
+- **Question :** quels objectifs et quels indicateurs le groupe suit-il ?
+- **Manque :** quatre objectifs individuels, dont deux suivaient au départ le même indicateur (Soukaina, Samy).
+- **Décision :** quatre objectifs retenus, O1 (D1, Maha), O2 (D2, Soukaina), O3 (D2, Hocine) et O4 (D2, Samy), et un jeu de 13 indicateurs (4 KPI principaux, 2 secondaires, 4 garde-fous, 3 de contexte), avec un **seuil plancher** commun de [10, à valider] départs de feu ou jours de renfort sous lequel aucune valeur du 31 n'est lue. Détail : [section 5 du diagnostic](../../kpi/01_diagnostic_objectifs.md) et [jeu d'indicateurs v0](../../kpi/02_fiches_indicateurs.md).
+- **Raison :** Samy a recentré son objectif le 8 décembre sur les jours déclenchés comparés au budget : il n'y a plus de doublon. O2 et O4 sont les deux faces du même arbitrage (couverture des feux contre coût en jours) et servent de garde-fou l'un à l'autre.
+- **Ce qu'elle coûte :** 13 indicateurs à tenir ; avec la BDIFF seule, le 31 restera souvent sous le seuil plancher.
+- **Date :** 2026-12-08
+- **Auteurs :** Maha Younsi, à partir des objectifs et fiches des quatre membres
+- **Statut :** proposée
+
+## D-015 — Historique retenu pour la référence et le bruit
+
+- **Question :** sur quelles années mesurer la situation de référence et le bruit de chaque indicateur ?
+- **Manque :** la BDIFF ouverte ne couvrait que 2024-2025 (D-002) ; la Météo des forêts n'existe que de 2024 à 2026.
+- **Décision :**
+  - **indicateurs BDIFF seule (O1) :** BDIFF 2022-2025, en ajoutant les couches Géorisques 2022 et 2023 (787 et 601 incendies en Occitanie, dont 18 et 5 dans le 31) ;
+  - **indicateurs BDIFF × Météo des forêts (O2, O3) :** saisons 2024 et 2025, puis 2026 dès la publication de la BDIFF 2026 ;
+  - **indicateur Météo des forêts seule (O4) :** saisons 2024 à 2026 ;
+  - **comparaison à période équivalente :** mêmes mois d'une année sur l'autre (1er mars - 30 septembre pour O1, saison de l'indice pour O2 à O4).
+- **Raison :** ce sont toutes les années publiées par les sources ; les couches 2022 et 2023 avancent la collecte prévue par D-002.
+- **Ce qu'elle coûte :** 2 à 3 valeurs par indicateur seulement. Le bruit est estimable à l'échelle de l'Occitanie, mais **non estimable pour le 31** (0 à 4 feux par saison depuis 2023). 2022 est une année exceptionnelle (17 feux de mars à septembre dans le 31, contre 0 à 4 ensuite).
+- **Date :** 2026-12-08
+- **Auteurs :** Maha Younsi (calcul : `kpi/calculs/s3_mesures.py`)
+- **Statut :** proposée
+
+## D-016 — Groupe de comparaison
+
+- **Question :** à quels départements comparer le 31 pour attribuer un effet à la recommandation ?
+- **Manque :** aucun département d'Occitanie n'a exactement le profil du 31.
+- **Décision :** Ariège, Aveyron, Gers, Lot, Tarn et Tarn-et-Garonne (09, 12, 32, 46, 81, 82). Écartés : Hautes-Pyrénées (65), jamais au niveau 3 en trois saisons et un seul feu de juin à septembre en quatre ans ; départements méditerranéens (11, 30, 34, 48, 66), régime de feux différent.
+- **Raison :** même région et même régime intérieur (jours de niveau 1 ou 2 avec feu : 1,6 % contre 20,5 % dans les départements méditerranéens, 0,9 % dans le 31 ; feux rarement répétés dans les mêmes communes) ; même profil dans le temps de 2022 à 2025 (été 2022 exceptionnel, chute en 2023, reprise en 2025). Comparabilité détaillée dans [03_attribution.md](../../kpi/03_attribution.md).
+- **Ce qu'elle coûte :** le 31 a plus de jours de niveau 3 ou plus que le groupe (35 contre 22 en moyenne en 2026) : on compare des variations, pas des niveaux. Le groupe doit être figé avant le 1er mars 2027.
+- **Divergence :** Hocine incluait les Hautes-Pyrénées dans les départements intérieurs (binôme B, fiche O3). **À valider avec lui.**
+- **Date :** 2026-12-08
+- **Auteurs :** Maha Younsi, à partir du groupe proposé par Hocine Ait Yakoub
+- **Statut :** proposée
+
+## D-017 — Période et règle de lecture de l'attribution
+
+- **Question :** comment lire en 2027 l'effet de la recommandation ?
+- **Manque :** la recommandation n'est pas déployée ; seules les données publiées sont disponibles.
+- **Décision :** avant = 2024-2026 (2022-2025 pour O1) ; après = saison 2027 aux mêmes mois. **Effet attribuable = variation du 31 − variation du groupe de comparaison**, lu seulement au-dessus du seuil plancher et au-delà du bruit, à contexte et mesure contrôlés. Pour O2 et O4, l'effet mécanique du seuil se calcule sans groupe, en recalculant 2027 avec l'ancien seuil sur les mêmes jours et les mêmes feux.
+- **Raison :** séparer l'effet de l'action de celui du contexte (météo) et de la mesure (source, définitions).
+- **Ce qu'elle coûte :** avec la BDIFF seule, l'effet sera souvent « non concluant » dans le 31 ; il faut les interventions du SDIS 31 (D-002).
+- **Date :** 2026-12-08
+- **Auteurs :** Maha Younsi
+- **Statut :** proposée
+
+## D-018 — O1 : maille des secteurs prioritaires
+
+- **Question :** la commune est-elle une bonne maille pour désigner des secteurs prioritaires dans le 31 ?
+- **Manque :** les secteurs utilisés par le SDIS 31 (D-002).
+- **Décision :** **reformuler** : sur 2022-2025, aucune commune du 31 touchée une année ne l'a été l'année suivante (0 sur 17, 0 sur 5, 0 sur 1). Tester une maille plus large (secteurs du SDIS 31, massifs ou bassins de risque) avant de fixer O1, ou orienter D1 vers des moyens mobiles déclenchés selon la Météo des forêts.
+- **Raison :** avec la commune, une liste fixe ne capterait presque aucun feu du 31 ; les départements intérieurs ont le même comportement (taux de répétition de 6 %, 2 % puis 0 %), à l'inverse des départements méditerranéens (36 à 39 %).
+- **Ce qu'elle coûte :** O1 n'est pas mesurable tant que la maille n'est pas choisie ; dépendance à la réponse du SDIS 31.
+- **Date :** 2026-12-08
+- **Auteurs :** Maha Younsi
+- **Statut :** proposée
+
 ---
 
 ## Décisions en attente (à trancher en groupe)
 
 | Sujet | Options | Ce qui permettra de trancher |
 |---|---|---|
-| Prévision retenue pour un jour donné | J+1 (la plus récente) ou J+2 (connue plus tôt) | Le délai dont le SDIS 31 a besoin pour déclencher le dispositif (à demander) |
-| « Danger élevé » | Niveau 3 seul ou niveaux 3 et 4 | Ce que les chefs de centre entendent par « danger élevé » (à demander) |
+| Prévision retenue pour un jour donné | J+1 (la plus récente) ou J+2 (connue plus tôt) | Le délai dont le SDIS 31 a besoin pour déclencher le dispositif (à demander). **J+1 retenu provisoirement par D-013.** |
+| « Danger élevé » | Niveau 3 seul ou niveaux 3 et 4 | Ce que les chefs de centre entendent par « danger élevé » (à demander). **Niveaux 3 et 4 retenus provisoirement par D-013.** |
 | Fiche de référence Météo des forêts | Fiche de Hocine ou de Samy | Fusion en une fiche, en gardant les contributions des deux |
 | Territoire national | France métropolitaine ou avec l'outre-mer | Couverture de la Météo des forêts : métropole seulement |
 | Unité des surfaces BDIFF | Hectares ou mètres carrés | Documentation de l'export BDIFF (valeurs comme 40 000 pour un feu du 31) |

@@ -1,11 +1,35 @@
 # Glossaire — Occitanie
 
-Dernière mise à jour : 2026-11-19
+Dernière mise à jour : 2026-12-08
 
-> Version 0.2 : ajouts issus des quatre confrontations questions × sources ([matrice](matrice/matrice.md), [journal des décisions](matrice/journal-des-decisions.md)). Version 0.1 : version 0 complétée avec les fiches sources (BDIFF, Météo des forêts, EFFIS, IFM Copernicus). Commanditaire : Direction du SDIS 31 (Haute-Garonne), voir [commande.md](commande.md).
+> Version 0.3 : termes de la mesure des indicateurs (séance 3 : situation de référence, bruit, seuil d'alerte, attribution), voir [D-013 à D-018](matrice/journal-des-decisions.md). Version 0.2 : ajouts issus des quatre confrontations questions × sources ([matrice](matrice/matrice.md), [journal des décisions](matrice/journal-des-decisions.md)). Version 0.1 : version 0 complétée avec les fiches sources (BDIFF, Météo des forêts, EFFIS, IFM Copernicus). Commanditaire : Direction du SDIS 31 (Haute-Garonne), voir [commande.md](commande.md).
 > Les définitions marquées « à vérifier » doivent être confirmées par la documentation du producteur avant validation. Toute modification passe par un ticket et une pull request relue par la cheffe de projet. On ne supprime jamais un terme : on le marque « obsolète » avec la raison et la date.
 
 ---
+
+## Attribution
+
+- **Définition :** le raisonnement qui isole la part d'une variation réellement causée par une action (ici, la recommandation au SDIS 31), au-delà de la variation naturelle. **Effet attribuable** = variation du territoire traité − variation du groupe de comparaison sur la même période.
+- **Sources et colonnes :** les mêmes que l'indicateur évalué, pour le 31 et le groupe de comparaison.
+- **Divergences :** une variation peut venir de l'action, du contexte (été plus humide, moins de départs pour d'autres raisons) ou de la mesure (source, définition ou saisie qui changent). Une corrélation dans le temps ne prouve pas une cause.
+- **Règle retenue :** plan d'attribution écrit avant le déploiement : groupe de comparaison, période et règle de lecture fixés à l'avance ([D-016, D-017](matrice/journal-des-decisions.md), [03_attribution.md](../kpi/03_attribution.md)).
+- **Unité ou granularité :** celle de l'indicateur évalué.
+- **Exemple :** si la part des feux partis sous le seuil baisse de 10 points dans le 31 et de 4 points dans le groupe de comparaison en 2027, l'effet attribuable est de −6 points, à condition de dépasser le bruit et le seuil plancher.
+- **Statut :** proposé
+- **Origine de la définition :** cours « Mesurer un indicateur » (séance 3).
+- **Ajouté par :** Maha Younsi, 2026-12-08
+
+## Bruit
+
+- **Définition :** la taille habituelle des variations d'un indicateur d'une période à l'autre, à période équivalente, quand rien n'a changé. Une variation déjà observée dans l'historique est « dans le bruit » et n'apprend rien ; une variation jamais observée dépasse le bruit.
+- **Sources et colonnes :** l'historique de l'indicateur (variations d'une année sur l'autre, mêmes mois).
+- **Divergences :** avec 2 ou 3 années d'historique, le bruit est une estimation fragile ; sous le seuil plancher, il est « non estimable ».
+- **Règle retenue :** historique retenu par [D-015](matrice/journal-des-decisions.md) ; plus forte variation observée d'une année sur l'autre, après vérification d'une éventuelle tendance.
+- **Unité ou granularité :** l'unité de l'indicateur (points de pourcentage, jours, m²).
+- **Exemple :** part des feux partis dans une commune touchée l'année précédente, Occitanie : 45 %, 46 %, 43 % (2023 à 2025), soit un bruit de 3 points au plus ; dans le 31, non estimable (0 à 4 feux par saison).
+- **Statut :** proposé
+- **Origine de la définition :** cours « Mesurer un indicateur » (séance 3).
+- **Ajouté par :** Maha Younsi, 2026-12-08
 
 ## Cause d'un feu
 
@@ -48,7 +72,7 @@ Dernière mise à jour : 2026-11-19
 - **Définition :** le niveau 3 sur 4 de l'échelle de la Météo des forêts (couleur orange), entre « modéré » et « très élevé ». Il signifie que les conditions météorologiques et l'état de la végétation sont favorables au départ et à la propagation des feux.
 - **Sources et colonnes :** archives de la Météo des forêts (Météo-France) : niveau prévu pour le lendemain et le surlendemain, valeur 3.
 - **Divergences :** à l'oral, « danger élevé » est parfois utilisé pour dire « élevé ou plus », c'est-à-dire niveaux 3 et 4. Dans la commande, les chefs de centre disent que l'indice « annonce souvent un danger élevé » sans feu : il faut savoir s'ils parlent du niveau 3 seul. Le niveau est donné pour un département entier, pas pour une commune ou un massif. Il ne faut pas le confondre avec l'IFM (valeur numérique) ni avec les arrêtés préfectoraux d'accès aux massifs.
-- **Règle retenue :** à décider : retenir le niveau 3 seul, ou « 3 et au-dessus » (lien vers le journal à ajouter).
+- **Règle retenue :** « 3 et au-dessus » (niveaux 3 et 4), seuil d'essai N = 3 ([D-013](matrice/journal-des-decisions.md), proposée) ; ce que les chefs de centre entendent par « danger élevé » reste à demander.
 - **Unité ou granularité :** département ; jour.
 - **Exemple :** en 2026, la Haute-Garonne a eu 31 jours prévus au niveau élevé (3) et 4 jours au niveau très élevé (4), contre 1 seul jour au niveau 3 en 2024.
 - **Statut :** validé (échelle confirmée par Météo-France) ; règle de regroupement à décider.
@@ -60,12 +84,24 @@ Dernière mise à jour : 2026-11-19
 - **Définition :** le jour et l'heure où les secours ont été prévenus d'un feu. C'est la meilleure approximation disponible du moment où le feu a démarré, mais ce n'est pas l'heure exacte du départ.
 - **Sources et colonnes :** BDIFF (date et heure de première alerte, voir la [fiche BDIFF](sources/fiche-bdiff.md)). EFFIS donne une « date du feu » estimée par satellite, qui n'est pas une date d'alerte.
 - **Divergences :** l'horodatage est fourni en heure UTC dans la diffusion explorée ; il faut le convertir en heure locale avant d'en extraire le jour. Pour le croiser avec la Météo des forêts, il faut retrouver le niveau prévu pour ce jour-là, et non le niveau publié ce jour-là (voir « Prévision J+1 / J+2 »).
-- **Règle retenue :** l'heure de première alerte, convertie en heure locale, sert d'approximation de l'heure de départ ([D-003](matrice/journal-des-decisions.md#d-003--g2--heure-des-départs-de-feu)) ; choix entre prévision J+1 et J+2 encore en attente.
+- **Règle retenue :** l'heure de première alerte, convertie en heure locale, sert d'approximation de l'heure de départ ([D-003](matrice/journal-des-decisions.md#d-003--g2--heure-des-départs-de-feu)) ; le jour local de la première alerte est la date du feu, croisée avec la prévision J+1 ([D-013](matrice/journal-des-decisions.md), proposée).
 - **Unité ou granularité :** date et heure ; un feu.
 - **Exemple :** à compléter avec une valeur tirée de la BDIFF.
 - **Statut :** à vérifier
 - **Origine de la définition :** documentation BDIFF ; constat de la fiche source.
 - **Ajouté par :** Soukaina Goumih (fiche BDIFF), 2026-11-17
+
+## Définition opérationnelle
+
+- **Définition :** la description d'un indicateur qui permet à tous de le calculer de la même façon : ce qui est mesuré (objet, unité, formule, périmètre, paramètres), la temporalité (période, granularité, fréquence) et les exclusions (ce qui n'est pas compté, traitement des cas limites).
+- **Sources et colonnes :** sans objet (elle s'écrit dans chaque fiche d'indicateur).
+- **Divergences :** deux personnes qui lisent le même nom d'indicateur peuvent calculer deux choses différentes si la définition opérationnelle manque.
+- **Règle retenue :** chaque fiche de [02_fiches_indicateurs.md](../kpi/02_fiches_indicateurs.md) l'écrit dans ses rubriques 2 à 7, avec les règles communes de [D-013](matrice/journal-des-decisions.md).
+- **Unité ou granularité :** un indicateur.
+- **Exemple :** « part des départs de feu du 31 partis dans une commune touchée l'année précédente » : feux du 1er mars au 30 septembre, secteurs tirés de toute l'année précédente, année sans feu = « non calculable ».
+- **Statut :** proposé
+- **Origine de la définition :** cours « Mesurer un indicateur » (séance 3).
+- **Ajouté par :** Maha Younsi, 2026-12-08
 
 ## Départ de feu
 
@@ -108,7 +144,7 @@ Dernière mise à jour : 2026-11-19
 - **Définition :** un jour où le dispositif renforcé aurait été déclenché (niveau prévu de la Météo des forêts égal ou supérieur au seuil) sans qu'aucun départ de feu ne soit recensé dans le département ce jour-là.
 - **Sources et colonnes :** Météo des forêts (niveau prévu pour le lendemain ou le surlendemain, code département) croisée avec la BDIFF (`Departement` et jour local de `Date_de_premiere_alerte`).
 - **Divergences :** dans la commande, les chefs de centre en parlent d'après leur ressenti (« l'indice annonce souvent un danger élevé alors qu'aucun feu ne se déclare »), sans comptage. Un jour sans feu recensé n'est pas forcément un jour sans feu réel (voir « Jour sans feu ») : une fausse alerte apparente peut venir d'un feu absent de la BDIFF. Le nombre de fausses alertes dépend du seuil testé et de la prévision retenue (voir « Prévision J+1 / J+2 »).
-- **Règle retenue :** à décider : seuil testé, prévision retenue, et ne compter que les jours dont la couverture des feux est vérifiée (lien vers le journal à ajouter).
+- **Règle retenue :** seuil d'essai N = 3, prévision J+1, un jour × un département ([D-013](matrice/journal-des-decisions.md), proposée) ; ne compter que les jours dont la couverture des feux est vérifiée reste à décider.
 - **Unité ou granularité :** un jour × un département.
 - **Exemple :** sans objet (à établir après le croisement BDIFF × Météo des forêts).
 - **Statut :** proposé
@@ -132,12 +168,24 @@ Dernière mise à jour : 2026-11-19
 - **Définition :** un départ de feu survenu un jour où le niveau prévu de la Météo des forêts était en dessous du seuil de déclenchement : le dispositif renforcé n'aurait pas été en place.
 - **Sources et colonnes :** BDIFF (`Departement` et jour local de `Date_de_premiere_alerte`) croisée avec la Météo des forêts (niveau prévu, code département).
 - **Divergences :** dans la commande, des chefs de centre disent avoir combattu des feux « partis des jours où l'indice était au plus bas ». Les feux survenus hors de la période de publication de la Météo des forêts n'ont aucun niveau associé : ce ne sont ni des feux manqués ni des feux couverts, il faut les compter à part. Ils sont nombreux : d'après EFFIS, 85 % des surfaces brûlées en Occitanie l'ont été hors de juin à septembre. Le nombre de feux manqués dépend du seuil testé et de la prévision retenue (voir « Prévision J+1 / J+2 »).
-- **Règle retenue :** les feux hors saison sont traités à part ([D-005](matrice/journal-des-decisions.md#d-005--g4--feux-les-jours-de-danger-faible-et-hors-saison)) ; seuil et prévision à décider.
+- **Règle retenue :** les feux hors saison sont traités à part ([D-005](matrice/journal-des-decisions.md#d-005--g4--feux-les-jours-de-danger-faible-et-hors-saison)) ; seuil d'essai N = 3 et prévision J+1 ([D-013](matrice/journal-des-decisions.md), proposée).
 - **Unité ou granularité :** un départ de feu ; un jour ; un département.
 - **Exemple :** sans objet (à établir après le croisement BDIFF × Météo des forêts).
 - **Statut :** proposé
 - **Origine de la définition :** décision du groupe, à partir de la commande ; analyse individuelle (question 3).
 - **Ajouté par :** Hocine Ait Yakoub (analyse individuelle, question 3), 2026-11-19
+
+## Groupe de comparaison
+
+- **Définition :** des territoires non concernés par l'action, mais comparables au territoire traité sur ce qui influence l'indicateur (même région, même niveau de risque météo, même type de couvert, tendances historiques proches). Il sert à calculer l'effet attribuable.
+- **Sources et colonnes :** BDIFF (`Departement`) et Météo des forêts (`num_dep`), pour tester la comparabilité sur l'historique.
+- **Divergences :** le choix du groupe change le résultat : pour O3, l'écart du 31 vaut −18 points face aux départements intérieurs et −38 points face à l'Occitanie hors 31 (fiche de Hocine). Hocine incluait les Hautes-Pyrénées (65), écartées dans D-016.
+- **Règle retenue :** 09, 12, 32, 46, 81, 82, fixés avant le 1er mars 2027 ([D-016](matrice/journal-des-decisions.md)).
+- **Unité ou granularité :** un ensemble de départements.
+- **Exemple :** feux de juin à septembre 2022 à 2025 : 31 = 16, 0, 0, 4 ; groupe = 103, 24, 7, 32 ; même profil dans le temps.
+- **Statut :** proposé
+- **Origine de la définition :** cours « Mesurer un indicateur » (séance 3) ; groupe proposé par Hocine Ait Yakoub (binôme B).
+- **Ajouté par :** Maha Younsi, 2026-12-08
 
 ## Guet
 
@@ -235,12 +283,24 @@ Dernière mise à jour : 2026-11-19
 - **Origine de la définition :** à confirmer (doctrine de défense des forêts contre l'incendie).
 - **Ajouté par :** Maha Younsi (analyse individuelle), 2026-11-16
 
+## Période équivalente
+
+- **Définition :** une période comparée à la même période d'une autre année (mêmes mois), pour ne pas confondre une variation réelle avec la saisonnalité. Il y a naturellement moins de feux en juin qu'en août : on compare juin à juin, pas juin à août.
+- **Sources et colonnes :** mois de `Date_de_premiere_alerte` (BDIFF, en heure locale) ; jours de la saison de la Météo des forêts.
+- **Divergences :** d'autres saisonnalités existent (semaine et week-end, heure de la journée) ; elles ne sont pas encore traitées.
+- **Règle retenue :** 1er mars - 30 septembre pour O1 ; saison de l'indice (juin à septembre) pour O2 à O4 ([D-015](matrice/journal-des-decisions.md)).
+- **Unité ou granularité :** une période de l'année.
+- **Exemple :** feux de juin à septembre en Occitanie : 496 (2022), 278 (2023), 254 (2024), 305 (2025).
+- **Statut :** proposé
+- **Origine de la définition :** cours « Mesurer un indicateur » (séance 3).
+- **Ajouté par :** Maha Younsi, 2026-12-08
+
 ## Prévision J+1 / J+2
 
 - **Définition :** chaque bulletin de la Météo des forêts donne deux prévisions : le niveau prévu pour le lendemain (J+1) et celui prévu pour le surlendemain (J+2). Un même jour reçoit donc deux prévisions, publiées à un jour d'écart.
 - **Sources et colonnes :** archives de la Météo des forêts (niveau prévu pour le lendemain, niveau prévu pour le surlendemain).
 - **Divergences :** les deux prévisions pour un même jour peuvent différer. La date d'une ligne est celle de la publication : sans décalage d'un jour (J+1) ou de deux jours (J+2), le croisement avec les feux est faux.
-- **Règle retenue :** à décider : retenir la prévision J+1 (la plus récente) ou la prévision J+2 (celle disponible plus tôt pour organiser le dispositif). Le choix dépend du délai dont le SDIS a besoin pour déclencher le dispositif renforcé (à demander à la direction) (lien vers le journal à ajouter).
+- **Règle retenue :** prévision J+1, retenue provisoirement ([D-013](matrice/journal-des-decisions.md), proposée). À revoir si le SDIS a besoin de deux jours pour déclencher le dispositif renforcé (délai à demander à la direction).
 - **Unité ou granularité :** département ; jour concerné ; date de publication.
 - **Exemple :** pour le 10 juillet 2026 en Haute-Garonne : niveau 3 dans le bulletin du 8 juillet (J+2), niveau 4 dans celui du 9 juillet (J+1).
 - **Statut :** validé (fonctionnement confirmé par Météo-France) ; choix de la prévision à décider.
@@ -283,6 +343,18 @@ Dernière mise à jour : 2026-11-19
 - **Origine de la définition :** Code général des collectivités territoriales.
 - **Ajouté par :** Maha Younsi (analyse individuelle), 2026-11-16
 
+## Seuil d'alerte
+
+- **Définition :** la valeur d'un indicateur au-delà de laquelle une variation est jugée inhabituelle et déclenche une décision écrite. Il est fixé au-delà de la plus forte variation habituelle observée sur l'historique, à période équivalente.
+- **Sources et colonnes :** l'historique de l'indicateur (voir « Bruit »).
+- **Divergences :** à ne pas confondre avec le seuil de déclenchement du dispositif renforcé (un niveau de la Météo des forêts). Sans historique suffisant, il est « non estimable », raison écrite.
+- **Règle retenue :** un seuil par indicateur, écrit dans la rubrique « Seuil d'alerte » de chaque fiche, avec la décision qu'il déclenche.
+- **Unité ou granularité :** l'unité de l'indicateur.
+- **Exemple :** part des feux partis dans une commune touchée l'année précédente, Occitanie : alerte au-delà de 5 points de variation (plus forte variation observée : 3 points) ; décision : revoir la règle de désignation des secteurs.
+- **Statut :** proposé
+- **Origine de la définition :** cours « Mesurer un indicateur » (séance 3).
+- **Ajouté par :** Maha Younsi, 2026-12-08
+
 ## Seuil de déclenchement
 
 - **Définition :** le niveau de la Météo des forêts à partir duquel le SDIS active le dispositif renforcé. C'est la décision que la direction nous demande d'éclairer.
@@ -294,6 +366,30 @@ Dernière mise à jour : 2026-11-19
 - **Statut :** à vérifier
 - **Origine de la définition :** commande de la direction.
 - **Ajouté par :** Maha Younsi, Hocine Ait Yakoub, Samy Bouaouni, Soukaina Goumih (analyses individuelles), 2026-11-16
+
+## Seuil plancher
+
+- **Définition :** le volume minimal (nombre de feux ou de jours) sous lequel la valeur d'un indicateur n'est pas lue, parce qu'un seul cas de plus ou de moins la change trop.
+- **Sources et colonnes :** le dénominateur de chaque indicateur.
+- **Divergences :** la valeur exacte reste à fixer avec la direction.
+- **Règle retenue :** [10, à valider] départs de feu ou jours de renfort dans la saison ; en dessous, on lit l'Occitanie ou le groupe de comparaison ([D-014](matrice/journal-des-decisions.md)).
+- **Unité ou granularité :** un nombre de feux ou de jours, par saison et par territoire.
+- **Exemple :** dans le 31, 4 feux en saison en 2025 : sous le plancher, la part des feux partis sous le seuil (2 sur 4) n'est pas lue.
+- **Statut :** proposé
+- **Origine de la définition :** cours « Définir des KPIs » (séance 2, garde-fous).
+- **Ajouté par :** Maha Younsi, 2026-12-08
+
+## Situation de référence
+
+- **Définition :** la valeur de départ d'un indicateur, mesurée sur une période passée équivalente, à laquelle on compare la valeur visée par l'objectif ([a %] dans « faire passer de [a %] à [b %] »). Si elle manque, on écrit « à mesurer » ; on ne l'invente pas.
+- **Sources et colonnes :** celles de l'indicateur, sur l'historique retenu.
+- **Divergences :** une référence régionale peut ne pas convenir au 31 : la part de 43 % des feux partis dans une commune touchée l'année précédente décrit surtout les départements méditerranéens ; celle du 31 est de 0 %.
+- **Règle retenue :** mesurée sur l'historique de [D-015](matrice/journal-des-decisions.md), à période équivalente, et écrite dans la rubrique « Référence » de chaque fiche.
+- **Unité ou granularité :** l'unité de l'indicateur.
+- **Exemple :** O4 : 35 jours de niveau 3 ou plus dans le 31 en 2026 (fiche de Samy).
+- **Statut :** proposé
+- **Origine de la définition :** cours « De la question analytique aux objectifs » (séance 1) et « Mesurer un indicateur » (séance 3).
+- **Ajouté par :** Maha Younsi, 2026-12-08
 
 ## Surface brûlée
 
