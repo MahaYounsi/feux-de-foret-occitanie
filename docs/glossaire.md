@@ -1,8 +1,8 @@
 # Glossaire — Occitanie
 
-Dernière mise à jour : 2026-12-08
+Dernière mise à jour : 2026-12-09
 
-> Version 0.3 : termes de la mesure des indicateurs (séance 3 : situation de référence, bruit, seuil d'alerte, attribution), voir [D-013 à D-018](matrice/journal-des-decisions.md). Version 0.2 : ajouts issus des quatre confrontations questions × sources ([matrice](matrice/matrice.md), [journal des décisions](matrice/journal-des-decisions.md)). Version 0.1 : version 0 complétée avec les fiches sources (BDIFF, Météo des forêts, EFFIS, IFM Copernicus). Commanditaire : Direction du SDIS 31 (Haute-Garonne), voir [commande.md](commande.md).
+> Version 0.4 : objectif unique et deux KPI (couche nettoyée, jour de renfort, régime de feux méditerranéen), voir [D-019](matrice/journal-des-decisions.md). Version 0.3 : termes de la mesure des indicateurs (séance 3 : situation de référence, bruit, seuil d'alerte, attribution), voir [D-013 à D-018](matrice/journal-des-decisions.md). Version 0.2 : ajouts issus des quatre confrontations questions × sources ([matrice](matrice/matrice.md), [journal des décisions](matrice/journal-des-decisions.md)). Version 0.1 : version 0 complétée avec les fiches sources (BDIFF, Météo des forêts, EFFIS, IFM Copernicus). Commanditaire : Direction du SDIS 31 (Haute-Garonne), voir [commande.md](commande.md).
 > Les définitions marquées « à vérifier » doivent être confirmées par la documentation du producteur avant validation. Toute modification passe par un ticket et une pull request relue par la cheffe de projet. On ne supprime jamais un terme : on le marque « obsolète » avec la raison et la date.
 
 ---
@@ -66,6 +66,18 @@ Dernière mise à jour : 2026-12-08
 - **Statut :** proposé
 - **Origine de la définition :** INSEE, Code officiel géographique.
 - **Ajouté par :** Maha Younsi (à partir de la consigne et des sources), 2026-11-16
+
+## Couche nettoyée
+
+- **Définition :** les données produites par le pipeline du projet à partir des sources brutes, après nettoyage et fusion. C'est sur elle que les indicateurs sont mesurés.
+- **Sources et colonnes :** BDIFF et archives de la Météo des forêts, téléchargées puis transformées en deux tables : `feux.csv` (un incendie par ligne, avec le niveau J+1 de son jour) et `jours.csv` (un département × un jour, avec son niveau et son nombre de feux), plus le rapport `qualite.json`.
+- **Divergences :** un chiffre calculé directement sur une source brute peut différer (codes département « 1 » ou « 01 », heure UTC ou locale, séparateur « , » ou « ; » selon l'année).
+- **Règle retenue :** règles de nettoyage de [D-013](matrice/journal-des-decisions.md) ; chaque ligne retirée est comptée dans le rapport de qualité. Pipeline : Samy Bouaouni.
+- **Unité ou granularité :** un incendie (`feux.csv`) ; un département × un jour (`jours.csv`).
+- **Exemple :** 2 273 incendies d'Occitanie (2022-2025) et 4 823 jours-départements (2024-2026) ; 557 des 885 feux de 2024-2025 sont appariés à un niveau.
+- **Statut :** proposé
+- **Origine de la définition :** cours « Mesurer un indicateur » (séance 3, consigne 2 : « la valeur mesurée sur la couche nettoyée du pipeline »).
+- **Ajouté par :** Maha Younsi, 2026-12-09
 
 ## Danger élevé (Météo des forêts)
 
@@ -180,7 +192,7 @@ Dernière mise à jour : 2026-12-08
 - **Définition :** des territoires non concernés par l'action, mais comparables au territoire traité sur ce qui influence l'indicateur (même région, même niveau de risque météo, même type de couvert, tendances historiques proches). Il sert à calculer l'effet attribuable.
 - **Sources et colonnes :** BDIFF (`Departement`) et Météo des forêts (`num_dep`), pour tester la comparabilité sur l'historique.
 - **Divergences :** le choix du groupe change le résultat : pour O3, l'écart du 31 vaut −18 points face aux départements intérieurs et −38 points face à l'Occitanie hors 31 (fiche de Hocine). Hocine incluait les Hautes-Pyrénées (65), écartées dans D-016.
-- **Règle retenue :** 09, 12, 32, 46, 81, 82, fixés avant le 1er mars 2027 ([D-016](matrice/journal-des-decisions.md)).
+- **Règle retenue :** 09, 12, 32, 46, 81, 82, fixés avant le 1er mars 2027 ([D-016](matrice/journal-des-decisions.md)). C'est aussi la **référence de lecture** du KPI principal, à la place de l'Occitanie : 72 % des feux partis sans renfort au seuil 3, contre 57 % en Occitanie ([D-019](matrice/journal-des-decisions.md)). Le 65 et la Lozère restent hors du groupe.
 - **Unité ou granularité :** un ensemble de départements.
 - **Exemple :** feux de juin à septembre 2022 à 2025 : 31 = 16, 0, 0, 4 ; groupe = 103, 24, 7, 32 ; même profil dans le temps.
 - **Statut :** proposé
@@ -234,6 +246,18 @@ Dernière mise à jour : 2026-12-08
 - **Statut :** à vérifier
 - **Origine de la définition :** à confirmer dans la documentation du producteur.
 - **Ajouté par :** Maha Younsi (à partir de la consigne et des sources), 2026-11-16
+
+## Jour de renfort
+
+- **Définition :** un jour où le niveau J+1 de la Météo des forêts, publié la veille, est supérieur ou égal au seuil N : le dispositif renforcé est (ou serait) déclenché. Leur nombre dans la saison est le KPI secondaire de l'objectif.
+- **Sources et colonnes :** archives de la Météo des forêts, `niveau_j1`, `num_dep`, `date` d'émission + 1 jour.
+- **Divergences :** sur les données publiques, c'est un renfort **simulé** : le SDIS 31 peut renforcer un jour sous le seuil, ou ne pas renforcer un jour au-dessus. Les jours réellement renforcés sont à demander (D-006).
+- **Règle retenue :** niveau J+1 ≥ N, seuil d'essai N = 3 ([D-013](matrice/journal-des-decisions.md)) ; comparé au budget de jours renforçables ([D-019](matrice/journal-des-decisions.md)).
+- **Unité ou granularité :** un département × un jour ; « jour-département » quand on additionne plusieurs départements.
+- **Exemple :** dans le 31, au seuil 3 : 1 jour en 2024, 10 en 2025, 35 en 2026.
+- **Statut :** proposé
+- **Origine de la définition :** commande de la direction ; fiche de Samy Bouaouni.
+- **Ajouté par :** Maha Younsi, 2026-12-09
 
 ## Jour sans feu
 
@@ -306,6 +330,18 @@ Dernière mise à jour : 2026-12-08
 - **Statut :** validé (fonctionnement confirmé par Météo-France) ; choix de la prévision à décider.
 - **Origine de la définition :** documentation Météo-France ; constat de la fiche Météo des forêts.
 - **Ajouté par :** Hocine Ait Yakoub (fiche Météo des forêts), 2026-11-17
+
+## Régime de feux méditerranéen
+
+- **Définition :** le comportement des feux des départements d'Occitanie où ils sont nombreux, fréquents même les jours de danger faible et répétés dans les mêmes communes. Il désigne le régime de feux, pas la présence d'une côte.
+- **Sources et colonnes :** BDIFF × Météo des forêts, 2024-2025 : part des jours de niveau 1 ou 2 avec au moins un feu.
+- **Divergences :** la Lozère (48) n'a pas de côte mais suit ce régime (15 % des jours de danger faible avec un feu, contre 22,3 % sur le littoral et 1,6 % dans les départements intérieurs).
+- **Règle retenue :** 11, 30, 34, 48, 66 ; ces départements ne servent pas de référence au 31 ([D-019](matrice/journal-des-decisions.md)).
+- **Unité ou granularité :** un département.
+- **Exemple :** ces 5 départements font 92 % des feux d'Occitanie en saison (514 sur 557).
+- **Statut :** proposé
+- **Origine de la définition :** diagnostic du binôme B (Hocine Ait Yakoub, Samy Bouaouni).
+- **Ajouté par :** Maha Younsi, 2026-12-09
 
 ## Région
 

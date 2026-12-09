@@ -105,25 +105,38 @@ Règles provisoires, utilisées pour le calcul ci-dessus, à valider en groupe e
 | Échelle géographique | Occitanie, puis le 31 à part | D-004 |
 | Période | Saisons 2024 et 2025 | D-011 |
 
-## 5. Objectifs retenus (3 à 5)
+## 5. Objectif retenu
 
-Proposition de Maha Younsi, à valider en réunion. Les quatre objectifs individuels sont tous retenus : un pour D1, trois pour D2.
+**Décision du groupe (9 décembre 2026, [D-019](../docs/matrice/journal-des-decisions.md)) : un seul objectif est calculé et présenté, O2.** Les quatre objectifs individuels restent dans leurs fichiers ; le tableau ci-dessous dit ce que chacun devient.
 
-| # | Objectif SMART | Décision éclairée (D1 / D2) | Issu de | Situation de référence |
+### L'objectif
+
+| # | Objectif SMART | Décision éclairée | Issu de | Situation de référence (mesurée en S3) |
 |---|---|---|---|---|
-| O1 | D'ici le 30 septembre 2027, faire passer de [a %] à [b %] la part des départs de feu du 31 survenus entre le 1er mars et le 30 septembre 2027 dans des secteurs prioritaires, désignés avant le 1er mars 2027 et limités à [x %] des communes du département, sans hausse de la surface médiane parcourue par les feux partis hors de ces secteurs. | D1 | [Maha Younsi](01_objectif_maha-younsi.md) | 31 : 0 %, mesuré en S3 (0 feu sur 4 en 2025 et 0 sur 3 en 2023 dans une commune touchée l'année précédente) ; sous le seuil plancher. Départements intérieurs : 19 %, 12 %, 0 % (2023 à 2025). |
-| O2 | D'ici le 30 septembre 2027, réduire d'au moins [x points] la part des départs de feu du 31 partis un jour de niveau J+1 inférieur au seuil de renfort, par rapport au seuil 3 sur les mêmes jours et les mêmes feux. Conditions : le nombre de jours de renfort ne dépasse pas [budget, à demander] et la part des jours de renfort sans départ recensé ne dépasse pas celle du seuil 3. | D2 | [Soukaina Goumih](01_objectif_soukaina-goumih.md) | 31 : à mesurer (2 feux sur 4 en saison sous le seuil 3). Repère Occitanie, N = 3 : 57 % (315 sur 557). Jours de niveau 3 ou plus dans le 31 : 1 / 10 / 35 en 2024 / 2025 / 2026. |
-| O3 | D'ici le 30 septembre 2027, faire passer de [a %] à [b %] la part des jours de renfort du 31 (niveau J+1 au moins égal à N) qui connaissent au moins un départ de feu, sans être inférieure de plus de [x points] à celle du groupe de départements comparables. N et le groupe sont fixés avant le 1er juin 2027. Condition : la part des départs de feu partis un jour sans renfort n'augmente pas. | D2 | [Hocine Ait Yakoub](01_objectif_hocine-ait-yakoub.md) | 31 : non lisible (2 jours avec feu sur 11, soit 18 %). Départements intérieurs d'Occitanie : 36 % (10 sur 28), N = 3, 2024-2025. |
-| O4 | D'ici le 30 septembre 2027, ramener de [a] à au plus [budget] le nombre de jours de la saison où le niveau J+1 du 31 est supérieur ou égal à N, N étant fixé avant le début de la saison. Condition : la part des départs de feu du 31 partis un jour de niveau inférieur à N ne dépasse pas [x %]. | D2 | [Samy Bouaouni](01_objectif_samy-bouaouni.md) | 31, N = 3 : 1 / 10 / 35 jours en 2024 / 2025 / 2026, soit [a] = 35 jours (saison 2026). [budget] : à demander à la direction (D-006). Repère Occitanie 2026 : 40 jours par département en moyenne. |
+| O2 | D'ici le 30 septembre 2027, réduire d'au moins [x points] la part des départs de feu du 31 partis un jour de niveau J+1 inférieur au seuil de renfort, par rapport au seuil 3 sur les mêmes jours et les mêmes feux. Condition : le nombre de jours de renfort ne dépasse pas [budget, à demander]. | D2 | [Soukaina Goumih](01_objectif_soukaina-goumih.md) | **Groupe de comparaison (09, 12, 32, 46, 81, 82) : 72 %** (28 feux sur 39 partis sous le niveau 3, 2024-2025). **31 : 2 feux sur 4** en 2025, aucun feu en saison en 2024 : sous le seuil plancher, non lisible seul. Occitanie, pour le contexte : 57 % (315 sur 557). |
 
-**Les trois objectifs D2 se tiennent entre eux.** Pour réduire les feux partis sous le seuil (O2), on baisse N ; pour augmenter la part des jours de renfort avec feu (O3) ou tenir le budget (O4), on le monte. C'est voulu : chacun sert de contrepoids aux autres. O2 et O4 sont les deux faces du même arbitrage, la couverture des feux contre le coût en jours, et chacun prend l'indicateur principal de l'autre comme condition. Le seuil recommandé devra tenir les trois à la fois.
+**Indicateurs suivis** ([jeu d'indicateurs v1](02_fiches_indicateurs.md#jeu-dindicateurs-v1-groupe)) : le KPI principal, part des départs de feu partis un jour de niveau inférieur à N ; le KPI secondaire, nombre de jours de renfort comparé au budget (31, N = 3 : 1, 10 et 35 jours en 2024, 2025 et 2026).
 
-### Objectifs fusionnés ou écartés
+**L'écart visé dépasse-t-il le bruit ?** Pour le suivi d'une année sur l'autre, on ne peut pas le dire : les deux sources ne se recouvrent que sur 2 saisons, soit une seule variation, et le bruit n'est pas estimable. En revanche, l'objectif compare le seuil proposé au seuil 3 sur les mêmes jours et les mêmes feux : cet écart vient uniquement du choix de N et ne dépend pas du bruit.
+
+**Changement par rapport à la version de Soukaina :** la condition sur la part des jours de renfort sans départ recensé est retirée, avec l'indicateur garde-fou correspondant. Le nombre de jours de renfort comparé au budget (KPI secondaire) joue le rôle de contrepoids.
+
+### Pourquoi un seul objectif, et pourquoi O2
+
+- **Il répond à la question la plus précise de la commande** (D2 : à partir de quel niveau déclencher) et à la première plainte du directeur (des feux les jours où l'indice était bas).
+- **Il se lit simplement :** sur 100 feux, combien sont partis un jour sans renfort.
+- **Il est calculable :** les champs utilisés (département, date de première alerte, niveau J+1) sont remplis à 100 %.
+- **Les autres objectifs ne sont pas perdus :** O4 devient son KPI secondaire et O3 fournit le groupe de comparaison du plan d'attribution.
+
+### Ce que deviennent les quatre objectifs individuels
 
 | Objectif individuel | Devenu | Raison |
 |---|---|---|
-| Maha Younsi : secteurs prioritaires (G1, D1) | O1, sans changement | Seul objectif sur D1. |
-| Soukaina Goumih : feux sous le seuil de renfort (G4, D2) | O2, sans changement | Sa formulation compare le seuil proposé au seuil 3 sur les mêmes jours et les mêmes feux, et contient déjà les deux conditions (budget, jours sans feu). |
-| Samy Bouaouni : jours déclenchés comparés au budget (G3, D2) | O4, sans changement | Recentré le 8 décembre 2026. Sa première version suivait le même indicateur que Soukaina (part des feux partis un jour de niveau inférieur à N) : ce doublon est retiré, l'indicateur reste porté par O2 et sert de condition à O4. |
-| Hocine Ait Yakoub : écart du 31 au groupe de comparaison (G6, D2) | O3, sans changement | Seul objectif qui répond à la demande de comparaison (« comment nous nous situons ») ; il porte aussi les fausses alertes, puisque la part des jours de renfort avec feu est le complément de la part sans feu. |
-| Aucun | Écarté | Aucun objectif individuel n'est écarté. |
+| Maha Younsi : secteurs prioritaires (O1, D1) | Écarté | Non calculable à la maille communale : aucun feu du 31 ne revient dans la même commune, la valeur de départ vaut 0 % ([D-018](../docs/matrice/journal-des-decisions.md)). |
+| Soukaina Goumih : feux sous le seuil de renfort (O2, D2) | **Objectif retenu** | Voir ci-dessus. |
+| Samy Bouaouni : jours déclenchés comparés au budget (O4, D2) | KPI secondaire de O2 | Mesure le coût : c'est le contrepoids de O2. Baisser N améliore O2 et augmente les jours de renfort. |
+| Hocine Ait Yakoub : écart du 31 au groupe de comparaison (O3, D2) | Repris dans le plan d'attribution | Son groupe de départements comparables sert à séparer l'effet du seuil de celui de la météo de l'année ([03_attribution.md](03_attribution.md)). |
+
+### Version précédente (8 décembre 2026)
+
+La première proposition retenait les quatre objectifs (O1 pour D1, O2 à O4 pour D2), chacun servant de contrepoids aux autres. Elle est remplacée par la décision D-019 ; les formulations complètes restent dans les fichiers individuels.
