@@ -50,6 +50,8 @@ Chaque membre remplit **sa** section uniquement, pour éviter les conflits de fu
 
 Objectif suivi : [01_objectif_maha-younsi.md](01_objectif_maha-younsi.md) (D1, question G1). Statut : brouillon, à relire par le groupe.
 
+> **Non retenu dans la v1 (D-019).** Cette fiche est gardée comme historique ; le jeu suivi est le [jeu d'indicateurs v1](#jeu-dindicateurs-v1-groupe).
+
 ### Fiche : part des départs de feu dans les secteurs prioritaires
 
 | Rubrique | Contenu |
