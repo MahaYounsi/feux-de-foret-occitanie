@@ -54,6 +54,7 @@ Statuts : **proposée** (en attente de validation par le groupe) · **validée**
 - **Date :** 2026-11-18
 - **Auteurs :** Maha Younsi, Hocine Ait Yakoub, Samy Bouaouni
 - **Statut :** proposée
+- **Modifiée par :** [D-019](#d-019--un-seul-objectif-o2-deux-kpi-et-la-référence-du-groupe-de-comparaison) : la référence de lecture du 31 devient le groupe de comparaison des départements intérieurs, la moyenne régionale décrivant surtout le littoral.
 
 ## D-005 — G4 : feux les jours de danger faible et hors saison
 
@@ -169,6 +170,7 @@ Statuts : **proposée** (en attente de validation par le groupe) · **validée**
 - **Date :** 2026-12-08
 - **Auteurs :** Maha Younsi, à partir des objectifs et fiches des quatre membres
 - **Statut :** proposée
+- **Remplacée par :** [D-019](#d-019--un-seul-objectif-o2-deux-kpi-et-la-référence-du-groupe-de-comparaison) : un seul objectif (O2) et deux KPI (jeu d'indicateurs v1). Le seuil plancher est conservé.
 
 ## D-015 — Historique retenu pour la référence et le bruit
 
@@ -217,6 +219,18 @@ Statuts : **proposée** (en attente de validation par le groupe) · **validée**
 - **Ce qu'elle coûte :** O1 n'est pas mesurable tant que la maille n'est pas choisie ; dépendance à la réponse du SDIS 31.
 - **Date :** 2026-12-08
 - **Auteurs :** Maha Younsi
+- **Statut :** proposée
+
+## D-019 — Un seul objectif (O2), deux KPI et la référence du groupe de comparaison
+
+- **Question :** quel objectif calculer et présenter à la direction, avec quels indicateurs et quelle référence ?
+- **Manque :** des feux pour quatre objectifs dans le 31 (4 feux en saison sur 2024-2025) ; une maille pour O1 (D-018).
+- **Décision :** **garder un seul objectif, O2** (part des départs de feu partis un jour de niveau J+1 inférieur au seuil, objectif de Soukaina Goumih), avec **deux KPI** : le KPI principal de O2 et, comme KPI secondaire, le nombre de jours de renfort comparé au budget (ancien O4). O1 est écarté, O3 fournit le groupe de comparaison du plan d'attribution. Le garde-fou « part des jours de renfort sans départ recensé » et la condition correspondante de l'objectif sont retirés. **La référence de lecture est le groupe de comparaison** des six départements intérieurs (09, 12, 32, 46, 81, 82, D-016), et non l'Occitanie : **modifie D-004**.
+- **Raison :** O2 répond à la question la plus précise de la commande et se lit simplement ; ses champs sont remplis à 100 %. Le KPI secondaire est son contrepoids : baisser N améliore O2 et augmente les jours de renfort. La moyenne régionale décrit surtout le littoral : 5 départements (11, 30, 34, 48, 66) font 92 % des feux en saison (514 sur 557) ; un jour de danger faible connaît un feu dans 20,5 % des cas chez eux, contre 1,6 % dans les départements intérieurs et 0,9 % dans le 31. Selon la référence, la part des feux partis sans renfort au seuil 3 vaut 57 % (Occitanie) ou 72 % (groupe de comparaison, 28 sur 39) ; le 31 est à 2 sur 4.
+- **Cas particuliers :** le **65** reste hors du groupe (aucun feu en saison ni jour de niveau 3 en 2024-2025 ; il ne change pas les 72 %). La **Lozère (48)** reste dans les départements méditerranéens : sans côte, mais un jour de danger faible y connaît un feu dans 15 % des cas (22,3 % sur le littoral, 1,6 % dans les départements intérieurs) ; l'ajouter au groupe ferait passer la référence de 72 % à 86 % avec 40 feux sur 79. « Méditerranéen » désigne le régime de feux, pas la côte.
+- **Ce qu'elle coûte :** D1 (où concentrer les moyens) n'a plus d'objectif chiffré ; sans garde-fou sur les jours sans feu, une hausse des fausses alertes ne se voit qu'à travers le nombre de jours de renfort ; la référence repose sur 39 feux et 2 saisons.
+- **Date :** 2026-12-09
+- **Auteurs :** Maha Younsi (rédaction), à partir de la proposition du groupe
 - **Statut :** proposée
 
 ---

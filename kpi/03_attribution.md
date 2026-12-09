@@ -2,16 +2,17 @@
 
 Projet feux-de-foret-occitanie · Commande : direction du SDIS 31, saison feux 2027 ([commande](../docs/commande.md))
 
-Rédaction : Maha Younsi, à partir des fiches du groupe ([02_fiches_indicateurs.md](02_fiches_indicateurs.md)) · Statut : premier jet, à valider en groupe
+Rédaction : Maha Younsi, à partir des fiches du groupe ([02_fiches_indicateurs.md](02_fiches_indicateurs.md)) · Statut : version 2 du 9 décembre 2026, recentrée sur l'objectif unique O2 ([D-019](../docs/matrice/journal-des-decisions.md)), à valider en groupe
 
 Nos recommandations ne sont pas appliquées : aucun résultat d'attribution ne peut être donné. Ce document écrit **ce qu'il faudra observer en 2027** pour savoir si une variation des indicateurs vient de la recommandation, et non du contexte ou de la mesure. Les chiffres viennent de [`calculs/resultats_s3.md`](calculs/resultats_s3.md), produit par `calculs/s3_mesures.py`.
 
 ## 1. Ce qui est évalué
 
-| Recommandation (à finaliser) | Décision | Objectifs | Ce qui change sur le terrain |
+| Recommandation (à finaliser) | Décision | Indicateurs | Ce qui change sur le terrain |
 |---|---|---|---|
-| **R-D2 :** un niveau N de la Météo des forêts, fixé avant le 1er juin 2027, qui déclenche le dispositif renforcé dans le 31 | D2 | O2, O3, O4 | Les jours où patrouilles et guet sont renforcés |
-| **R-D1 :** une répartition des moyens entre secteurs (secteurs prioritaires ou moyens mobiles, selon la maille retenue) | D1 | O1 | Les endroits où les moyens sont placés |
+| **R-D2 :** un niveau N de la Météo des forêts, fixé avant le 1er juin 2027, qui déclenche le dispositif renforcé dans le 31 | D2 | KPI principal de O2 (part des feux partis un jour sous N) et KPI secondaire (jours de renfort comparés au budget) | Les jours où patrouilles et guet sont renforcés |
+
+D1 (où concentrer les moyens) n'a plus d'objectif chiffré : O1 est écarté faute de maille calculable (D-018, D-019). Il n'y a donc pas de plan d'attribution pour D1.
 
 ## 2. Ce qui se vérifie, ce qui se conçoit
 
@@ -41,6 +42,7 @@ Si un indicateur du 31 bouge entre la période de référence et 2027, trois exp
 - **Même région**, même publication de la Météo des forêts et même source de feux.
 - **Même régime de feux, intérieur et non méditerranéen.** Les jours de niveau 1 ou 2 connaissent un feu dans 1,6 % des cas dans les départements intérieurs, contre 20,5 % dans les départements méditerranéens ; le 31 est à 0,9 % (binôme B, diagnostic). Les feux ne se répètent presque jamais dans les mêmes communes : taux de répétition de 6 %, 2 % et 0 % dans les départements intérieurs, 0 % dans le 31, contre 36 à 39 % dans les départements méditerranéens.
 - **Tendances historiques proches**, testées ci-dessous.
+- **C'est la référence de lecture du KPI principal** ([D-019](../docs/matrice/journal-des-decisions.md)) : la moyenne de l'Occitanie décrit surtout le littoral (5 départements font 92 % des feux en saison). Au seuil 3, la part des feux partis sans renfort vaut 72 % dans le groupe (28 sur 39, 2024-2025), contre 57 % en Occitanie ; le 31 est à 2 feux sur 4.
 
 ### Comparabilité testée sur l'historique
 
@@ -58,7 +60,8 @@ Si un indicateur du 31 bouge entre la période de référence et 2027, trois exp
 
 | Département | Raison |
 |---|---|
-| Hautes-Pyrénées (65) | Aucun jour de niveau 3 ou plus en trois saisons et 1 seul feu de juin à septembre en quatre ans : les indicateurs D2 y sont non calculables. Le binôme B l'avait inclus dans les départements intérieurs : **à valider avec Hocine**. |
+| Hautes-Pyrénées (65) | Aucun jour de niveau 3 ou plus en trois saisons et 1 seul feu de juin à septembre en quatre ans : les indicateurs D2 y sont non calculables. Sans feu en saison en 2024-2025, il ne change pas la référence (72 % avec ou sans lui). Le binôme B l'avait inclus dans les départements intérieurs : **à valider avec Hocine**. |
+| Lozère (48) | Sans côte, mais régime de feux méditerranéen : un jour de danger faible y connaît un feu dans 15 % des cas, contre 1,6 % dans les départements intérieurs. L'ajouter ferait passer la référence de 72 % à 86 %, avec 40 feux sur 79 (D-019). |
 | Aude, Gard, Hérault, Lozère, Pyrénées-Orientales (11, 30, 34, 48, 66) | Régime méditerranéen : dix fois plus de feux, feux fréquents les jours de danger faible et répétés dans les mêmes communes. |
 | Départements hors Occitanie | Écartés pour l'instant : la BDIFF nationale est disponible (fiche de Hocine), mais leur comparabilité n'est pas testée. Piste pour la version suivante. |
 
@@ -72,8 +75,8 @@ Si un indicateur du 31 bouge entre la période de référence et 2027, trois exp
 
 | | Période | Raison |
 |---|---|---|
-| **Avant (référence)** | Saisons 2024 à 2026 pour les indicateurs qui utilisent la Météo des forêts (2024-2025 tant que la BDIFF 2026 n'est pas publiée) ; 2022-2025 pour les indicateurs BDIFF seule (O1) | Toutes les saisons disponibles dans les deux sources (D-011) |
-| **Après** | Saison 2027 : du 1er juin au 30 septembre pour O2, O3 et O4 (saison de l'indice) ; du 1er mars au 30 septembre pour O1 | Mêmes mois que la référence, à cause de la saisonnalité |
+| **Avant (référence)** | KPI principal : saisons 2024-2025 (puis 2026 à la publication de la BDIFF) ; KPI secondaire : saisons 2024 à 2026 | Toutes les saisons disponibles dans les deux sources (D-011) |
+| **Après** | Saison 2027, du 1er juin au 30 septembre (saison de l'indice) | Mêmes mois que la référence, à cause de la saisonnalité |
 | **Date de lecture** | À la publication de la BDIFF 2027 (la BDIFF 2025 a été mise à jour le 13 décembre 2025) ; avant, seulement avec les interventions du SDIS 31 | Publication annuelle |
 
 ## 6. Règle de lecture
@@ -86,13 +89,12 @@ L'effet n'est lu que si les trois conditions suivantes sont réunies :
 2. **Au-delà du bruit :** l'effet dépasse la plus forte variation habituelle de l'écart entre le 31 et le groupe sur l'historique. Cet écart n'est pas estimable aujourd'hui pour le 31 ; il faudra l'estimer sur les interventions du SDIS 31 ou sur la BDIFF 2026.
 3. **Contexte et mesure contrôlés :** la météo 2027 du 31 et du groupe évolue dans le même sens (jours de niveau 3 ou plus), et la source n'a pas changé (même nombre de champs remplis, même définition).
 
-### Par objectif
+### Par indicateur
 
-| Objectif | Ce qui se lit sans groupe de comparaison | Ce qui demande le groupe |
+| Indicateur | Ce qui se lit sans groupe de comparaison | Ce qui demande le groupe |
 |---|---|---|
-| **O2** (feux partis sous le seuil) et **O4** (jours déclenchés face au budget) | **L'effet mécanique du nouveau seuil.** On recalcule les deux indicateurs de 2027 avec l'ancien seuil (seuil actuel, à demander ; à défaut N = 3) sur les mêmes jours et les mêmes feux. La différence est entièrement due au choix de N, puisque le seuil ne change ni la météo ni les feux. | **L'effet du dispositif sur les feux eux-mêmes** (feux évités les jours de renfort). Il se lit en comparant la part des jours de renfort avec feu du 31 et du groupe (O3). |
-| **O3** (écart du 31 au groupe) | — | L'indicateur est déjà défini par rapport au groupe : on lit la variation de l'écart entre la référence et 2027. |
-| **O1** (secteurs prioritaires) | — | Part des feux dans les secteurs et surface médiane hors secteurs, dans le 31 et dans le groupe, qui n'a pas de secteurs prioritaires. Avec la commune comme maille, le résultat attendu est « non concluant » : la maille est à revoir (fiche de Maha, corrections S3). |
+| **KPI principal** (part des feux partis un jour sous le seuil) | **L'effet mécanique du nouveau seuil.** On recalcule l'indicateur de 2027 avec l'ancien seuil (seuil actuel, à demander ; à défaut N = 3) sur les mêmes jours et les mêmes feux. La différence est entièrement due au choix de N, puisque le seuil ne change ni la météo ni les feux. | **L'effet du dispositif sur les feux eux-mêmes** (feux évités ou plus petits les jours de renfort) : variation du 31 moins variation du groupe, sur la même saison. |
+| **KPI secondaire** (jours de renfort comparés au budget) | Le nombre de jours de 2027 avec le seuil retenu et avec l'ancien seuil : la différence est le coût du changement de règle. | Si les jours de niveau 3 ou plus augmentent aussi dans le groupe, la hausse vient de la météo de l'année et non de la règle. |
 
 ## 7. Ce que l'attribution ne pourra pas dire
 
@@ -103,7 +105,7 @@ L'effet n'est lu que si les trois conditions suivantes sont réunies :
 
 ## 8. Ce qu'il faudrait observer pour confirmer le retour sur investissement (repris en S4)
 
-- **Coût :** le nombre de jours de renfort en 2027 (O4), multiplié par le coût d'une journée de renfort (à demander).
+- **Coût :** le nombre de jours de renfort en 2027 (KPI secondaire), multiplié par le coût d'une journée de renfort (à demander).
 - **Bénéfice :** des feux évités ou des surfaces plus petites dans le 31, **au-delà** de ce que montre le groupe sur la même saison.
 - **Condition :** un effet lu selon la règle de la section 6. Sans elle, une baisse des feux en 2027 ne peut pas être portée au crédit du seuil.
 
@@ -111,7 +113,7 @@ L'effet n'est lu que si les trois conditions suivantes sont réunies :
 
 | Sujet | Proposition |
 |---|---|
-| Historique retenu | BDIFF 2022-2025 (O1) ; BDIFF × Météo des forêts 2024-2025, puis 2026 à sa publication (O2 à O4) |
-| Groupe de comparaison | 09, 12, 32, 46, 81, 82 ; 65 et départements méditerranéens écartés (section 4) |
-| Période | Avant : 2024-2026 (2022-2025 pour O1) ; après : saison 2027 aux mêmes mois |
+| Historique retenu | BDIFF × Météo des forêts 2024-2025, puis 2026 à sa publication (KPI principal) ; Météo des forêts 2024-2026 (KPI secondaire) |
+| Groupe de comparaison | 09, 12, 32, 46, 81, 82, référence de lecture du KPI principal ; 65, Lozère et départements méditerranéens écartés (section 4, D-019) |
+| Période | Avant : 2024-2025 (KPI principal), 2024-2026 (KPI secondaire) ; après : saison 2027 aux mêmes mois |
 | Règle de lecture | Effet = variation du 31 − variation du groupe, lu seulement au-dessus du seuil plancher et du bruit |
