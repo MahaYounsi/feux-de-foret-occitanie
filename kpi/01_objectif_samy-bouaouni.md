@@ -12,6 +12,7 @@ Projet feux-de-foret-occitanie · Auteur : Samy Bouaouni · Statut : à présent
 
 Si le nombre de jours au-dessus du seuil dépasse ce que le budget permet, le SDIS relève le seuil ou cible certaines zones. Sinon, il garde un seuil bas.
 
+Le taux de feux partis un jour sous le seuil (indicateur de Soukaina) dit si le seuil est assez bas. Mon indicateur dit s'il reste tenable : les deux se lisent ensemble.
 
 ## Trois formulations (exercice 2)
 
@@ -27,7 +28,7 @@ Si le nombre de jours au-dessus du seuil dépasse ce que le budget permet, le SD
 - **Mesurable :**
   - le nombre de jours passe de [a] à au plus [budget] ;
   - niveau du jour : `niveau_j1` de l'émission de la veille (archive Météo des forêts, champs `date`, `num_dep`) ;
-  - la condition se lit avec l'indicateur (part des feux partis sous N), calculé avec la BDIFF ou les interventions du SDIS 31.
+  - la condition se lit avec l'indicateur de Soukaina (part des feux partis sous N), calculé avec la BDIFF ou les interventions du SDIS 31.
 - **Atteignable :** [a] est connu avec l'archive (voir la situation de référence). [budget] est à demander à la direction, et l'objectif est fixé avec elle.
 - **Réaliste :**
   - la condition sur la part des feux empêche de gagner en relevant N jusqu'à ne plus déclencher jamais ;
@@ -38,7 +39,7 @@ Si le nombre de jours au-dessus du seuil dépasse ce que le budget permet, le SD
 
 ## Situation de référence
 
-**[a] : jours déclenchés en 2026 avec le N retenu.** Il se calcule déjà, avec l'archive seule. Haute-Garonne, `niveau_j1`, jours où le niveau est supérieur ou égal à N :
+**[a] = 35 jours, mesuré** : jours déclenchés en 2026 avec N = 3 (`niveau_j1`, du 3 juin au 30 septembre comme sur la saison entière). Il se calcule avec l'archive seule. Haute-Garonne, `niveau_j1`, jours où le niveau est supérieur ou égal à N :
 
 | N | 2024 (sur 120 jours) | 2025 (sur 120 jours) | 2026 (sur 131 jours) |
 |---|---|---|---|
