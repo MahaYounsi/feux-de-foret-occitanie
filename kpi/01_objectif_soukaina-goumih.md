@@ -16,20 +16,23 @@ Si un seuil plus bas permet de couvrir davantage de feux, le SDIS peut estimer c
 
 1. **Une action, qui n'est pas un objectif** — Comparer les seuils 2, 3 et 4 en croisant les prévisions J+1 et les départs de feu recensés.
 2. **Un objectif, sans être SMART** — Réduire la part des départs de feu survenus les jours où la règle de déclenchement ne prévoit pas de renfort.
-3. **Un objectif SMART (un résultat, une échéance, une condition)** — D'ici le **30 septembre 2027**, viser une baisse d'au moins **[x points de pourcentage]** de la part des départs de feu recensés en Haute-Garonne qui auraient été hors renfort sur les jours de la saison couverts par la Météo des forêts. Comparer la règle proposée au seuil 3 sur les mêmes jours et les mêmes feux. La règle proposée doit tenir dans le budget saisonnier et la part de ses jours de renfort sans départ recensé ne doit pas dépasser celle du seuil 3.
+3. **Un objectif SMART (un résultat, une échéance, une condition)** — D'ici le **30 septembre 2027**, viser une baisse d'au moins **[x points de pourcentage]** de la part des départs de feu recensés en Haute-Garonne qui auraient été hors renfort sur les jours de la saison couverts par la Météo des forêts. Comparer la règle proposée au seuil 3 sur les mêmes jours et les mêmes feux. Condition : le nombre de jours de renfort de la règle proposée ne dépasse pas le budget saisonnier [budget, à demander] (KPI secondaire, fiche de Samy Bouaouni).
 
 ### Le même objectif, critère par critère
 
 - **Spécifique** — Suivre les départs de feu en Haute-Garonne pendant la période couverte par les bulletins J+1 de la saison 2027. Un départ compte hors renfort simulé si le niveau prévu ce jour-là est inférieur au seuil testé.
 - **Mesurable** — Diviser le nombre de départs recensés sous le seuil par le nombre total de départs recensés avec une prévision J+1 appariée. Joindre la BDIFF (`Departement`, `Date_de_premiere_alerte` en heure locale) et la Météo des forêts (`num_dep`, `date` du bulletin de la veille, `niveau_j1`).
-- **Atteignable** — Fixer [x] avec le SDIS après avoir mesuré la référence locale sur un effectif suffisant et comparé les scénarios sur l'historique.
-- **Réaliste** — Comparer le coût estimé au budget et suivre la part des jours de renfort sans départ recensé. Si aucun seuil testé ne satisfait les deux conditions, présenter le compromis à la direction.
+- **Atteignable** — La référence locale est mesurée (situation de référence). Fixer [x] avec le SDIS, en comparant les scénarios sur l'historique, et ne lire la valeur du 31 qu'au-dessus du seuil plancher de [10, à valider] feux en saison.
+- **Réaliste** — Comparer le nombre de jours de renfort de chaque seuil testé au budget. Si aucun seuil ne baisse la part des feux sous le seuil tout en tenant le budget, présenter le compromis à la direction.
 - **Temporel** — Appliquer les mêmes règles aux scénarios sur les jours couverts jusqu'au 30 septembre 2027. Les données d'intervention du SDIS permettent un suivi pendant la saison. Avec la seule BDIFF, le bilan devra attendre la publication annuelle.
 
 ## Situation de référence
 
 - **Occitanie, saisons communes 2024 et 2025.** Avec `N = 3`, **315 feux sur 557 (57 %)** sont partis un jour prévu au niveau 1 ou 2. Parmi les **557 feux en saison**, **59 (11 %)** sont partis au niveau 1. Pour le même seuil, **116 jours-départements sur 254 (46 %)** n'ont enregistré aucun départ. Sources et méthode dans le [diagnostic du binôme A, sections 2 et 4](01_diagnostic_objectifs.md#2-hypothèse-stratégique-binôme-a).
-- **Haute-Garonne.** Les données disponibles donnent **2 feux sous le seuil 3 sur 4 en saison** en 2024 et 2025. La référence opérationnelle locale est **à mesurer** avec les données d'intervention. Le seuil effectivement appliqué et l'enveloppe de renfort sont **à demander** au SDIS (D-006).
+- **Haute-Garonne : [a] = 2 feux sur 4 (50 %), mesuré.** Feux en saison partis un jour de niveau J+1 inférieur à 3, saisons 2024 et 2025 réunies : aucun feu en saison en 2024 (non calculable), 2 sur 4 en 2025. Sous le seuil plancher de [10, à valider] feux, cette valeur n'est pas lisible seule.
+- **Référence comparable : départements intérieurs d'Occitanie (D-016), 28 feux sur 39 (72 %)** : 7 sur 7 (100 %) en 2024 et 21 sur 32 (66 %) en 2025. Le repère Occitanie (57 %) décrit surtout les départements méditerranéens.
+- **Bruit : non estimable.** Deux saisons donnent une seule variation (−34 points pour les départements intérieurs, −16 pour l'Occitanie), et aucune pour le 31. Détail dans la [fiche, rubriques 10 à 12](02_fiches_indicateurs.md#soukaina-goumih). Calcul : [kpi/calculs/resultats_s3.md](calculs/resultats_s3.md), section 4.3.
+- Le seuil effectivement appliqué et l'enveloppe de renfort sont **à demander** au SDIS (D-006).
 
 ## Test de cohérence
 
