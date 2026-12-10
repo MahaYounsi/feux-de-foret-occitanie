@@ -1,6 +1,6 @@
 # Spécification — feux-de-foret-occitanie
 
-Dernière mise à jour : 2026-12-09 · Rédaction : Maha Younsi · Statut : version 1 (un seul objectif, D-019), à valider en groupe
+Dernière mise à jour : 2026-12-10 · Rédaction : Maha Younsi · Statut : version 1.1 (un seul objectif, D-019 ; pipeline et application livrés), à valider en groupe
 
 Ce document résume ce que le projet mesure et renvoie aux documents de détail. **Les fiches complètes ne sont pas recopiées ici** : chaque indicateur garde une ligne qui renvoie à sa fiche.
 
@@ -24,7 +24,7 @@ Inventaire et fiches : [sources/inventaire.md](sources/inventaire.md). Sources u
 
 Fixées avant de lire les résultats ([D-013](matrice/journal-des-decisions.md)) : prévision J+1, seuil d'essai N = 3, date d'un feu = jour local de la première alerte, un département × un jour, feux hors saison comptés à part. Historique retenu : [D-015](matrice/journal-des-decisions.md). Référence de lecture : le groupe de comparaison des départements intérieurs, et non l'Occitanie ([D-019](matrice/journal-des-decisions.md)). Seuil plancher : sous [10, à valider] feux dans la saison, la valeur du 31 ne se lit pas seule.
 
-Les valeurs sont calculées sur la couche nettoyée du pipeline (`data/clean/`, étapes extraction, nettoyage et fusion) et affichées dans l'application Streamlit (`app/`). Calcul de la séance 3 : `kpi/calculs/s3_mesures.py`.
+Les valeurs sont calculées sur la couche nettoyée du pipeline (`data/clean/`) et affichées dans l'application Streamlit (`app/`), voir la section 7. Calcul de la séance 3 : `kpi/calculs/s3_mesures.py`.
 
 ## 4. Objectif
 
@@ -50,3 +50,17 @@ Indicateurs de la v0 qui ne sont plus suivis, et pourquoi : voir le [jeu d'indic
 ## 6. Attribution
 
 Plan d'attribution de la recommandation : [03_attribution.md](../kpi/03_attribution.md). Groupe de comparaison ([D-016](matrice/journal-des-decisions.md), confirmé par [D-019](matrice/journal-des-decisions.md)) : 09, 12, 32, 46, 81, 82. Période et règle de lecture : [D-017](matrice/journal-des-decisions.md).
+
+## 7. Livrables techniques
+
+Réalisés par Samy Bouaouni (responsable pipeline et modèles). Commandes de lancement : [README](../README.md#lancer-le-projet).
+
+| Livrable | Emplacement | Contenu |
+|---|---|---|
+| Pipeline | `pipeline/` | Extraction (BDIFF 2022-2025 et Météo des forêts 2024-2026 pour les 13 départements), nettoyage (règles de [D-013](matrice/journal-des-decisions.md)), fusion (niveau J+1 de chaque feu, feux de chaque jour-département), 9 contrôles qualité |
+| Couche nettoyée | `data/clean/` | `feux.csv` (2 273 incendies), `jours.csv` (4 823 jours-départements), `qualite.json` (lignes retirées à chaque étape, résultat des contrôles). Les sources brutes (`data/raw/`) ne sont pas versionnées |
+| Calcul des KPI | `app/kpi.py` | Les deux KPI de la section 5, sans dépendance à Streamlit |
+| Application | `app/app.py` | Une page, cinq onglets : Objectif, Les 2 KPI, Résultats, Recommandation (seuil le plus bas qui tient dans le budget saisi, dispositif en deux paliers), Données (étapes du pipeline, contrôles, limites) |
+| Tests | `tests/` | 10 tests : nettoyage, fusion, heure de Paris, calcul des KPI |
+
+Les chiffres de l'application sont identiques à ceux des fiches : 72 % (28 sur 39) pour le groupe de comparaison, 2 feux sur 4 pour le 31, 35 jours de renfort dans le 31 en 2026 au seuil 3.

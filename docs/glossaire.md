@@ -1,8 +1,8 @@
 # Glossaire — Occitanie
 
-Dernière mise à jour : 2026-12-09
+Dernière mise à jour : 2026-12-10
 
-> Version 0.4 : objectif unique et deux KPI (couche nettoyée, jour de renfort, régime de feux méditerranéen), voir [D-019](matrice/journal-des-decisions.md). Version 0.3 : termes de la mesure des indicateurs (séance 3 : situation de référence, bruit, seuil d'alerte, attribution), voir [D-013 à D-018](matrice/journal-des-decisions.md). Version 0.2 : ajouts issus des quatre confrontations questions × sources ([matrice](matrice/matrice.md), [journal des décisions](matrice/journal-des-decisions.md)). Version 0.1 : version 0 complétée avec les fiches sources (BDIFF, Météo des forêts, EFFIS, IFM Copernicus). Commanditaire : Direction du SDIS 31 (Haute-Garonne), voir [commande.md](commande.md).
+> Version 0.5 : exemples complétés avec la couche nettoyée du pipeline (date de première alerte, départ de feu, feu de forêt, fausse alerte, feu manqué, jour sans feu), règles mises à jour après D-019 (seuil plancher, situation de référence, seuil de déclenchement, territoire national). Version 0.4 : objectif unique et deux KPI (couche nettoyée, jour de renfort, régime de feux méditerranéen), voir [D-019](matrice/journal-des-decisions.md). Version 0.3 : termes de la mesure des indicateurs (séance 3 : situation de référence, bruit, seuil d'alerte, attribution), voir [D-013 à D-018](matrice/journal-des-decisions.md). Version 0.2 : ajouts issus des quatre confrontations questions × sources ([matrice](matrice/matrice.md), [journal des décisions](matrice/journal-des-decisions.md)). Version 0.1 : version 0 complétée avec les fiches sources (BDIFF, Météo des forêts, EFFIS, IFM Copernicus). Commanditaire : Direction du SDIS 31 (Haute-Garonne), voir [commande.md](commande.md).
 > Les définitions marquées « à vérifier » doivent être confirmées par la documentation du producteur avant validation. Toute modification passe par un ticket et une pull request relue par la cheffe de projet. On ne supprime jamais un terme : on le marque « obsolète » avec la raison et la date.
 
 ---
@@ -72,9 +72,9 @@ Dernière mise à jour : 2026-12-09
 - **Définition :** les données produites par le pipeline du projet à partir des sources brutes, après nettoyage et fusion. C'est sur elle que les indicateurs sont mesurés.
 - **Sources et colonnes :** BDIFF et archives de la Météo des forêts, téléchargées puis transformées en deux tables : `feux.csv` (un incendie par ligne, avec le niveau J+1 de son jour) et `jours.csv` (un département × un jour, avec son niveau et son nombre de feux), plus le rapport `qualite.json`.
 - **Divergences :** un chiffre calculé directement sur une source brute peut différer (codes département « 1 » ou « 01 », heure UTC ou locale, séparateur « , » ou « ; » selon l'année).
-- **Règle retenue :** règles de nettoyage de [D-013](matrice/journal-des-decisions.md) ; chaque ligne retirée est comptée dans le rapport de qualité. Pipeline : Samy Bouaouni.
+- **Règle retenue :** règles de nettoyage de [D-013](matrice/journal-des-decisions.md) ; chaque ligne retirée est comptée dans le rapport de qualité. Le pipeline (`python -m pipeline`, Samy Bouaouni) enchaîne extraction, nettoyage, fusion et contrôles qualité ; l'application Streamlit (`app/`) ne lit que cette couche.
 - **Unité ou granularité :** un incendie (`feux.csv`) ; un département × un jour (`jours.csv`).
-- **Exemple :** 2 273 incendies d'Occitanie (2022-2025) et 4 823 jours-départements (2024-2026) ; 557 des 885 feux de 2024-2025 sont appariés à un niveau.
+- **Exemple :** 2 273 incendies d'Occitanie (2022-2025) et 4 823 jours-départements (2024-2026) ; 557 des 885 feux de 2024-2025 sont appariés à un niveau, 328 sont hors saison ; 9 contrôles qualité sur 9 réussis.
 - **Statut :** proposé
 - **Origine de la définition :** cours « Mesurer un indicateur » (séance 3, consigne 2 : « la valeur mesurée sur la couche nettoyée du pipeline »).
 - **Ajouté par :** Maha Younsi, 2026-12-09
@@ -98,7 +98,7 @@ Dernière mise à jour : 2026-12-09
 - **Divergences :** l'horodatage est fourni en heure UTC dans la diffusion explorée ; il faut le convertir en heure locale avant d'en extraire le jour. Pour le croiser avec la Météo des forêts, il faut retrouver le niveau prévu pour ce jour-là, et non le niveau publié ce jour-là (voir « Prévision J+1 / J+2 »).
 - **Règle retenue :** l'heure de première alerte, convertie en heure locale, sert d'approximation de l'heure de départ ([D-003](matrice/journal-des-decisions.md#d-003--g2--heure-des-départs-de-feu)) ; le jour local de la première alerte est la date du feu, croisée avec la prévision J+1 ([D-013](matrice/journal-des-decisions.md), proposée).
 - **Unité ou granularité :** date et heure ; un feu.
-- **Exemple :** à compléter avec une valeur tirée de la BDIFF.
+- **Exemple :** feu de Melles (31) : première alerte le 13 août 2025 à 09 h 05 UTC, soit 11 h 05 à Paris ; date du feu : 13 août 2025, niveau J+1 publié le 12 août : 3.
 - **Statut :** à vérifier
 - **Origine de la définition :** documentation BDIFF ; constat de la fiche source.
 - **Ajouté par :** Soukaina Goumih (fiche BDIFF), 2026-11-17
@@ -122,7 +122,7 @@ Dernière mise à jour : 2026-12-09
 - **Divergences :** la direction parle de « départs de feu » et de « feux de forêt » dans le même courrier. BDIFF recense des feux de forêt, avec parfois un seuil de surface. Les SDIS comptent des interventions. EFFIS ne recense pas des départs mais des surfaces brûlées vues par satellite, sans les petits feux. Un départ de feu éteint très vite peut n'apparaître dans aucune de ces sources. En Haute-Garonne, sur 2024-2025, la BDIFF ne compte que 5 incendies alors qu'EFFIS cartographie 12 surfaces brûlées : les deux sources ne retiennent pas les mêmes événements (écart à expliquer, voir le journal).
 - **Règle retenue :** à décider (lien vers le journal à ajouter).
 - **Unité ou granularité :** un événement ; date (et heure si disponible) ; commune.
-- **Exemple :** à compléter avec une valeur tirée de la BDIFF.
+- **Exemple :** BDIFF, Aspet (31), 13 juin 2025 à 21 h 46 (heure de Paris) : un départ de feu de 5 m² (0,0005 ha), un jour de niveau 1.
 - **Statut :** proposé
 - **Origine de la définition :** décision du groupe (à formaliser).
 - **Ajouté par :** Maha Younsi, Hocine Ait Yakoub, Samy Bouaouni, Soukaina Goumih (analyses individuelles), 2026-11-16
@@ -132,7 +132,7 @@ Dernière mise à jour : 2026-12-09
 - **Définition :** une division administrative identifiée par un code INSEE. L'Occitanie en compte 13 : 09, 11, 12, 30, 31, 32, 34, 46, 48, 65, 66, 81, 82. Le département du commanditaire est la Haute-Garonne (31).
 - **Sources et colonnes :** toutes les sources : code département dans la Météo des forêts, déduit du code commune dans la BDIFF, nom en texte dans EFFIS.
 - **Divergences :** le code INSEE du département ne correspond pas toujours au territoire couvert par un service d'incendie (SDIS). Certaines interventions sont faites en renfort hors du département. Le format du code change selon la source et l'année : dans la Météo des forêts, « 9 » pour l'Ariège en 2024 et 2025, mais « 09 » en 2026 ; la Corse est codée « 2A » et « 2B ». EFFIS ne donne que le nom du département. L'IFM Copernicus n'en donne aucun : il faut rattacher chaque point de grille à un département par sa position.
-- **Règle retenue :** à décider. Piste : rattacher chaque feu au département de sa commune de départ, avec un code toujours sur deux caractères (lien vers le journal à ajouter).
+- **Règle retenue :** code toujours sur deux caractères (« 9 » devient « 09 »), appliqué par le pipeline à la BDIFF et à la Météo des forêts ; un feu est rattaché au département de la colonne `Departement` de la BDIFF ([D-013](matrice/journal-des-decisions.md) : un département × un jour).
 - **Unité ou granularité :** département (code INSEE).
 - **Exemple :** 31 = Haute-Garonne.
 - **Statut :** proposé
@@ -158,7 +158,7 @@ Dernière mise à jour : 2026-12-09
 - **Divergences :** dans la commande, les chefs de centre en parlent d'après leur ressenti (« l'indice annonce souvent un danger élevé alors qu'aucun feu ne se déclare »), sans comptage. Un jour sans feu recensé n'est pas forcément un jour sans feu réel (voir « Jour sans feu ») : une fausse alerte apparente peut venir d'un feu absent de la BDIFF. Le nombre de fausses alertes dépend du seuil testé et de la prévision retenue (voir « Prévision J+1 / J+2 »).
 - **Règle retenue :** seuil d'essai N = 3, prévision J+1, un jour × un département ([D-013](matrice/journal-des-decisions.md), proposée) ; ne compter que les jours dont la couverture des feux est vérifiée reste à décider.
 - **Unité ou granularité :** un jour × un département.
-- **Exemple :** sans objet (à établir après le croisement BDIFF × Météo des forêts).
+- **Exemple :** dans le 31, saisons 2024 et 2025, seuil 3 : 11 jours de renfort, dont 9 sans départ de feu recensé (2 avec feu, soit 18 %) ; groupe de comparaison : 18 jours-départements sans feu sur 28.
 - **Statut :** proposé
 - **Origine de la définition :** décision du groupe, à partir de la commande ; analyse individuelle (question 3).
 - **Ajouté par :** Hocine Ait Yakoub (analyse individuelle, question 3), 2026-11-19
@@ -170,7 +170,7 @@ Dernière mise à jour : 2026-12-09
 - **Divergences :** BDIFF et Prométhée recensent des feux de forêt, avec des règles de saisie propres. Les SDIS comptent des interventions pour feux de végétation, qui incluent aussi les feux agricoles ou de broussailles. EFFIS cartographie toute surface brûlée vue par satellite : une surface peut être à 100 % en végétation naturelle autre que la forêt (landes, prairies), et les petits feux sont absents (seuil d'environ 30 ha avant 2018 d'après la documentation EFFIS). Le seuil de 1 ha n'est pas appliqué partout de la même façon.
 - **Règle retenue :** à décider (lien vers le journal à ajouter).
 - **Unité ou granularité :** un feu ; surface en hectares.
-- **Exemple :** à compléter avec une valeur tirée de la BDIFF.
+- **Exemple :** la BDIFF ne retient pas le seuil de 1 ha : 71 % des 2 273 incendies d'Occitanie de 2022 à 2025 ont parcouru moins de 1 ha (surface médiane : 0,15 ha).
 - **Statut :** à vérifier
 - **Origine de la définition :** à confirmer dans la documentation BDIFF / Géorisques.
 - **Ajouté par :** Maha Younsi, Hocine Ait Yakoub (analyses individuelles), 2026-11-16
@@ -182,7 +182,7 @@ Dernière mise à jour : 2026-12-09
 - **Divergences :** dans la commande, des chefs de centre disent avoir combattu des feux « partis des jours où l'indice était au plus bas ». Les feux survenus hors de la période de publication de la Météo des forêts n'ont aucun niveau associé : ce ne sont ni des feux manqués ni des feux couverts, il faut les compter à part. Ils sont nombreux : d'après EFFIS, 85 % des surfaces brûlées en Occitanie l'ont été hors de juin à septembre. Le nombre de feux manqués dépend du seuil testé et de la prévision retenue (voir « Prévision J+1 / J+2 »).
 - **Règle retenue :** les feux hors saison sont traités à part ([D-005](matrice/journal-des-decisions.md#d-005--g4--feux-les-jours-de-danger-faible-et-hors-saison)) ; seuil d'essai N = 3 et prévision J+1 ([D-013](matrice/journal-des-decisions.md), proposée).
 - **Unité ou granularité :** un départ de feu ; un jour ; un département.
-- **Exemple :** sans objet (à établir après le croisement BDIFF × Météo des forêts).
+- **Exemple :** au seuil 3, saisons 2024 et 2025 : 2 feux manqués sur 4 dans le 31 (Aspet le 13 juin 2025 et Melles le 24 août 2025, tous deux un jour de niveau 1) ; 28 sur 39 dans le groupe de comparaison. C'est le numérateur du KPI principal.
 - **Statut :** proposé
 - **Origine de la définition :** décision du groupe, à partir de la commande ; analyse individuelle (question 3).
 - **Ajouté par :** Hocine Ait Yakoub (analyse individuelle, question 3), 2026-11-19
@@ -242,7 +242,7 @@ Dernière mise à jour : 2026-12-09
 - **Divergences :** les SDIS comptent des interventions, BDIFF compte des feux, la direction parle de départs de feu. Les catégories « feux de végétation », « feux de forêt » et « feux d'espaces naturels » ne se recoupent pas exactement.
 - **Règle retenue :** à décider (lien vers le journal à ajouter).
 - **Unité ou granularité :** une intervention ; département ; année.
-- **Exemple :** à compléter avec une valeur tirée d'une source.
+- **Exemple :** sans objet : les données d'intervention du SDIS 31 n'ont pas été obtenues ([D-002](matrice/journal-des-decisions.md)).
 - **Statut :** à vérifier
 - **Origine de la définition :** à confirmer dans la documentation du producteur.
 - **Ajouté par :** Maha Younsi (à partir de la consigne et des sources), 2026-11-16
@@ -266,7 +266,7 @@ Dernière mise à jour : 2026-12-09
 - **Divergences :** un jour sans feu recensé n'est pas forcément un jour sans feu réel : la couche BDIFF explorée signale des lignes non intégrées, et EFFIS ne voit pas les petits feux. Un « zéro » peut donc être un vrai zéro ou une absence de donnée.
 - **Règle retenue :** à décider : ne compter comme « jour sans feu » que les jours couverts par une source dont la complétude a été vérifiée sur la période (point soulevé dans la fiche BDIFF et l'inventaire).
 - **Unité ou granularité :** un jour × un département.
-- **Exemple :** sans objet (à établir après le croisement BDIFF × Météo des forêts).
+- **Exemple :** dans le 31, 236 des 240 jours des saisons 2024 et 2025 n'ont aucun départ de feu recensé. Pour 2026, la BDIFF n'est pas publiée : le pipeline laisse le nombre de feux vide plutôt que d'écrire 0.
 - **Statut :** proposé
 - **Origine de la définition :** décision du groupe (à formaliser) ; fiche BDIFF, « Point de vigilance ».
 - **Ajouté par :** Soukaina Goumih (fiche BDIFF et inventaire), Maha Younsi (matrice), 2026-11-18
@@ -312,7 +312,7 @@ Dernière mise à jour : 2026-12-09
 - **Définition :** une période comparée à la même période d'une autre année (mêmes mois), pour ne pas confondre une variation réelle avec la saisonnalité. Il y a naturellement moins de feux en juin qu'en août : on compare juin à juin, pas juin à août.
 - **Sources et colonnes :** mois de `Date_de_premiere_alerte` (BDIFF, en heure locale) ; jours de la saison de la Météo des forêts.
 - **Divergences :** d'autres saisonnalités existent (semaine et week-end, heure de la journée) ; elles ne sont pas encore traitées.
-- **Règle retenue :** 1er mars - 30 septembre pour O1 ; saison de l'indice (juin à septembre) pour O2 à O4 ([D-015](matrice/journal-des-decisions.md)).
+- **Règle retenue :** 1er mars - 30 septembre pour O1 (écarté, D-019) ; saison de l'indice (juin à septembre) pour O2 à O4 ([D-015](matrice/journal-des-decisions.md)).
 - **Unité ou granularité :** une période de l'année.
 - **Exemple :** feux de juin à septembre en Occitanie : 496 (2022), 278 (2023), 254 (2024), 305 (2025).
 - **Statut :** proposé
@@ -396,7 +396,7 @@ Dernière mise à jour : 2026-12-09
 - **Définition :** le niveau de la Météo des forêts à partir duquel le SDIS active le dispositif renforcé. C'est la décision que la direction nous demande d'éclairer.
 - **Sources et colonnes :** commande de la direction ; Météo des forêts (niveau prévu) ; BDIFF et EFFIS (feux observés).
 - **Divergences :** le seuil actuel n'est pas indiqué dans la commande. Un seuil trop bas déclenche des alertes sans feu (coût inutile) ; un seuil trop haut laisse passer des feux les jours de danger faible. Les jours aux niveaux 3 et 4 sont rares et varient beaucoup d'une année à l'autre, ce qui rend l'estimation fragile sur trois saisons.
-- **Règle retenue :** à décider après analyse ; seuil actuel à demander à la direction (lien vers le journal à ajouter).
+- **Règle retenue :** seuil d'essai N = 3, avec N = 2 et N = 4 calculés pour comparaison ([D-013](matrice/journal-des-decisions.md)) ; le choix final revient à la direction, selon son budget de jours de renfort (application, onglet « Recommandation ») ; seuil actuel à demander.
 - **Unité ou granularité :** niveau de danger ; jour ; département.
 - **Exemple :** un seuil fixé au niveau 3 aurait déclenché le dispositif 1 jour en 2024 et 35 jours en 2026 en Haute-Garonne.
 - **Statut :** à vérifier
@@ -408,7 +408,7 @@ Dernière mise à jour : 2026-12-09
 - **Définition :** le volume minimal (nombre de feux ou de jours) sous lequel la valeur d'un indicateur n'est pas lue, parce qu'un seul cas de plus ou de moins la change trop.
 - **Sources et colonnes :** le dénominateur de chaque indicateur.
 - **Divergences :** la valeur exacte reste à fixer avec la direction.
-- **Règle retenue :** [10, à valider] départs de feu ou jours de renfort dans la saison ; en dessous, on lit l'Occitanie ou le groupe de comparaison ([D-014](matrice/journal-des-decisions.md)).
+- **Règle retenue :** [10, à valider] départs de feu ou jours de renfort dans la saison ; en dessous, on lit le groupe de comparaison ([D-014](matrice/journal-des-decisions.md), modifiée par [D-019](matrice/journal-des-decisions.md)).
 - **Unité ou granularité :** un nombre de feux ou de jours, par saison et par territoire.
 - **Exemple :** dans le 31, 4 feux en saison en 2025 : sous le plancher, la part des feux partis sous le seuil (2 sur 4) n'est pas lue.
 - **Statut :** proposé
@@ -422,7 +422,7 @@ Dernière mise à jour : 2026-12-09
 - **Divergences :** une référence régionale peut ne pas convenir au 31 : la part de 43 % des feux partis dans une commune touchée l'année précédente décrit surtout les départements méditerranéens ; celle du 31 est de 0 %.
 - **Règle retenue :** mesurée sur l'historique de [D-015](matrice/journal-des-decisions.md), à période équivalente, et écrite dans la rubrique « Référence » de chaque fiche.
 - **Unité ou granularité :** l'unité de l'indicateur.
-- **Exemple :** O4 : 35 jours de niveau 3 ou plus dans le 31 en 2026 (fiche de Samy).
+- **Exemple :** KPI principal, seuil 3 : 72 % des feux du groupe de comparaison partis sans renfort (28 sur 39, 2024-2025) ; KPI secondaire : 35 jours de renfort dans le 31 en 2026.
 - **Statut :** proposé
 - **Origine de la définition :** cours « De la question analytique aux objectifs » (séance 1) et « Mesurer un indicateur » (séance 3).
 - **Ajouté par :** Maha Younsi, 2026-12-08
@@ -444,7 +444,7 @@ Dernière mise à jour : 2026-12-09
 - **Définition :** l'ensemble de la France auquel la direction veut comparer la Haute-Garonne et l'Occitanie.
 - **Sources et colonnes :** commande de la direction ; couverture géographique de chaque source.
 - **Divergences :** la Météo des forêts ne couvre que l'Hexagone et la Corse (96 départements, pas d'outre-mer). La documentation de la BDIFF annonce la métropole et les départements d'outre-mer. EFFIS couvre toute l'Europe, filtrable par pays. Pour comparer, il faut se limiter au territoire couvert par toutes les sources utilisées.
-- **Règle retenue :** à décider. Piste : France métropolitaine (96 départements), seul territoire couvert par la Météo des forêts (lien vers le journal à ajouter).
+- **Règle retenue :** à décider. Piste : France métropolitaine (96 départements), seul territoire couvert par la Météo des forêts ([D-007](matrice/journal-des-decisions.md)). La comparaison nationale n'est pas faite dans le rendu du 11 décembre 2026 : la comparabilité des départements hors Occitanie n'est pas testée ([03_attribution.md](../kpi/03_attribution.md)).
 - **Unité ou granularité :** France ; agrégé par département.
 - **Exemple :** sans objet.
 - **Statut :** à vérifier
