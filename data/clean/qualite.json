@@ -1,0 +1,151 @@
+{
+  "genere_le": "2026-12-09 15:32",
+  "feux": {
+    "etapes": [
+      [
+        "lignes téléchargées",
+        2273
+      ],
+      [
+        "dans les 13 départements d'Occitanie",
+        2273
+      ],
+      [
+        "doublons retirés (0)",
+        2273
+      ],
+      [
+        "sans date de première alerte retirés (0)",
+        2273
+      ]
+    ],
+    "par_annee": {
+      "2022": 787,
+      "2023": 601,
+      "2024": 413,
+      "2025": 472
+    },
+    "remplissage_pct": {
+      "Date_de_premiere_alerte": 100.0,
+      "Code_INSEE": 100.0,
+      "Surface_parcourue": 100.0,
+      "Nature (cause)": 66.9,
+      "SurfaceFeuArriveeSecour": 5.6
+    },
+    "surfaces_negatives": 0
+  },
+  "meteo": {
+    "etapes": [
+      [
+        "lignes du fichier 2024 (France entière, séparateur « , »)",
+        11520
+      ],
+      [
+        "lignes du fichier 2025 (France entière, séparateur « , »)",
+        11520
+      ],
+      [
+        "lignes du fichier 2026 (France entière, séparateur « ; »)",
+        12576
+      ],
+      [
+        "dans les 13 départements d'Occitanie",
+        4823
+      ],
+      [
+        "niveau J+1 absent ou hors de 1 à 4 retirés (0)",
+        4823
+      ],
+      [
+        "bulletins en double le même jour retirés, le dernier est gardé (0)",
+        4823
+      ]
+    ],
+    "couverture": {
+      "2024": {
+        "premier_jour": "2024-06-04",
+        "dernier_jour": "2024-10-01",
+        "jours_par_departement": 120
+      },
+      "2025": {
+        "premier_jour": "2025-06-04",
+        "dernier_jour": "2025-10-01",
+        "jours_par_departement": 120
+      },
+      "2026": {
+        "premier_jour": "2026-05-29",
+        "dernier_jour": "2026-10-06",
+        "jours_par_departement": 131
+      }
+    },
+    "remplissage_pct": {
+      "niveau_j1": 100.0,
+      "niveau_j2": 100.0
+    }
+  },
+  "fusion": {
+    "feux_des_annees_couvertes": 885,
+    "feux_apparies_a_un_niveau": 557,
+    "feux_hors_saison": 328,
+    "feux_hors_saison_par_mois": {
+      "1": 27,
+      "2": 55,
+      "3": 50,
+      "4": 48,
+      "5": 29,
+      "6": 2,
+      "10": 61,
+      "11": 37,
+      "12": 19
+    },
+    "jours_departements": 4823,
+    "jours_departements_avec_bdiff": 3120
+  },
+  "controles": [
+    {
+      "controle": "Les 13 départements d'Occitanie sont présents",
+      "ok": true,
+      "detail": "13 départements"
+    },
+    {
+      "controle": "Niveaux compris entre 1 et 4",
+      "ok": true,
+      "detail": "valeurs : [1, 2, 3, 4]"
+    },
+    {
+      "controle": "Un seul niveau par département et par jour",
+      "ok": true,
+      "detail": "0 doublon(s)"
+    },
+    {
+      "controle": "Aucun jour manquant dans les saisons",
+      "ok": true,
+      "detail": "0 jour(s) manquant(s)"
+    },
+    {
+      "controle": "Code INSEE renseigné pour tous les incendies",
+      "ok": true,
+      "detail": "0 manquant(s) sur 2273"
+    },
+    {
+      "controle": "Surfaces parcourues positives ou nulles",
+      "ok": true,
+      "detail": "0 négative(s)"
+    },
+    {
+      "controle": "Un incendie par identifiant",
+      "ok": true,
+      "detail": "0 doublon(s)"
+    },
+    {
+      "controle": "Un feu est en saison si et seulement si son jour est couvert par la Météo des forêts",
+      "ok": true,
+      "detail": "0 écart(s) sur 885 feux"
+    },
+    {
+      "controle": "Les feux en saison se retrouvent tous dans les jours × départements",
+      "ok": true,
+      "detail": "557 feux contre 557"
+    }
+  ]
+}
