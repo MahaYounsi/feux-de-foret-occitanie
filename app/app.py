@@ -1,4 +1,9 @@
+"""Application Streamlit : à partir de quel niveau de la Météo des forêts renforcer le dispositif en 2027 ?
 
+Lancement, depuis la racine du dépôt :
+    python -m pipeline            (prépare data/clean, une seule fois)
+    streamlit run app/app.py
+"""
 
 import pathlib
 import sys
@@ -8,7 +13,7 @@ import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from app import kpi  # noqa: E402
+from app import kpi, roi  # noqa: E402
 
 st.set_page_config(page_title="Feux de forêt · SDIS 31", page_icon="🔥", layout="wide")
 
@@ -327,6 +332,60 @@ with onglets[3]:
     if n1 and n2 and n1 == n1 and n2 == n2 and n3 == n3:
         st.caption(f"Un jour de niveau 2 compte {dec(n2 / n1)} fois plus de feux qu'un jour de niveau 1, et un jour de niveau 3 ou plus "
                    f"{dec(n3 / n2)} fois plus qu'un jour de niveau 2 : l'effort suit le risque.")
+
+    st.markdown("**Le palier 1 ne se justifie que si la veille coûte peu** (patrouilles déjà en service, réorientées) : voir le ROI.")
+
+    # --- ROI prévisionnel
+    st.markdown("#### ROI prévisionnel du palier 1 (veille légère au niveau 2)")
+    d_roi = roi.donnees(feux, jours)
+    sc = roi.scenarios_parametres(d_roi)
+    with st.expander("Hypothèses modifiables (scénario central)"):
+        h1, h2 = st.columns(2)
+        sc["Central"]["efficacite"] = h1.slider("Part des feux évités ou stoppés tôt", 0, 100, int(100 * sc["Central"]["efficacite"]),
+                                                 format="%d %%", help="Hypothèse sans source : à mesurer en 2027.") / 100
+        sc["Central"]["cout_jour"] = h2.number_input("Coût d'un jour de veille légère (€)", min_value=0, step=50,
+                                                     value=int(sc["Central"]["cout_jour"]), help="4 agents × 8 h × 30 €/h. À demander au SDIS.")
+    res = {n: roi.calculer(p) for n, p in sc.items()}
+    st.info(roi.phrase_de_synthese(sc["Central"]))
+    cols = st.columns(3)
+    for col, (n, r) in zip(cols, res.items()):
+        retour = f"retour en année {r['delai_retour']}" if r["delai_retour"] is not None else "pas de retour en 3 ans"
+        col.metric(f"ROI {n.lower()} · 3 ans", f"{100 * r['roi']:+.0f} %".replace("-", "−"), retour, delta_color="off", delta_arrow="off")
+    ech = pd.concat([r["echeancier"].assign(Scénario=n) for n, r in res.items()])
+    ech["Année"] = ech["annee"]
+    couleur_sc = alt.Scale(domain=list(res), range=[ORANGE, BLEU, AQUA])
+    ligne = alt.Chart(ech).encode(x=alt.X("Année:O", title="Année (0 = mise en place, 1 = 2027)", axis=alt.Axis(labelAngle=0)),
+                                  y=alt.Y("cumul:Q", title="Flux net cumulé (€)"),
+                                  color=alt.Color("Scénario:N", scale=couleur_sc, legend=alt.Legend(orient="bottom", title=None)),
+                                  tooltip=["Scénario", "Année", alt.Tooltip("cumul:Q", format=",.0f", title="Cumul net (€)")])
+    zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color="#888", strokeDash=[4, 4]).encode(y="y:Q")
+    st.altair_chart((ligne.mark_line(point=True) + zero).properties(title="Échéancier : le cumul net passe-t-il au-dessus de 0 ?", height=280), width="stretch")
+    st.caption(f"Plafond du bénéfice : si la veille évitait tous les feux des jours de niveau 2, "
+               f"{roi.euros(roi.plafond_benefice_annuel(d_roi))} par an ({d_roi['jours_an']:.0f} jours × {dec(100 * d_roi['feux_par_jour'])} feux pour 100 jours × "
+               f"{dec(d_roi['surface_moyenne'])} ha × {roi.euros(roi.VALEUR_HA_SDIS)}/ha). Horizon 3 ans, sans actualisation.")
+
+    with st.expander("Hypothèses, statuts et sources"):
+        def fmt(cle, v):
+            return {"efficacite": f"{100 * v:.0f} %", "feux_par_jour": f"{100 * v:.1f} pour 100 j".replace(".", ","),
+                    "surface_ha": f"{dec(v)} ha", "jours_an": f"{v:.0f} j"}.get(cle, roi.euros(v))
+        st.dataframe(pd.DataFrame([{"Paramètre": lib, **{n: fmt(cle, sc[n][cle]) for n in sc}, "Statut": roi.STATUTS[cle], "Origine": roi.ORIGINES[cle]}
+                                   for cle, lib, _ in roi.PARAMETRES]), hide_index=True, width="stretch")
+    sens = roi.sensibilite(sc["Central"])
+    crit = roi.hypothese_critique(sens)
+    with st.expander("Sensibilité : un paramètre à la fois"):
+        st.dataframe(pd.DataFrame({"Paramètre": sens["parametre"], "Statut": sens["statut"],
+                                   "ROI à −50 %": sens["roi_bas"].map(lambda x: f"{100 * x:.0f} %"),
+                                   "ROI à +50 %": sens["roi_haut"].map(lambda x: f"{100 * x:.0f} %"),
+                                   "Facteur qui annule le ROI": sens["facteur_bascule"].map(lambda k: "—" if pd.isna(k) else f"× {dec(k)}")}),
+                     hide_index=True, width="stretch")
+    if crit is not None:
+        st.warning(f"**Hypothèse critique : {crit['parametre'].lower()}.** Sans source, c'est elle qui fait basculer la décision "
+                   f"(il faudrait la multiplier par {dec(crit['facteur_bascule'])}).")
+    st.markdown("**Ce qu'il faudrait observer en 2027 pour confirmer :** les feux et les hectares des jours de niveau 2 dans le 31 "
+                "comparés au groupe (KPI principal, avec le palier 1) ; le nombre de jours de veille (KPI secondaire) ; "
+                "le coût réel d'un jour de veille, donné par le SDIS.")
+    st.caption("Hors ROI : vies et biens protégés, grands feux évités (un seul feu de plusieurs milliers d'hectares changerait le bilan). "
+               "Aucun indicateur du jeu ne mesure encore les hectares : à ajouter.")
 
     # --- autres pistes
     st.markdown("#### Autres pistes")
